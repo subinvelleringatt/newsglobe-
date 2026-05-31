@@ -712,6 +712,16 @@ function clearHeatmap(){
   document.getElementById("sb-status").classList.remove("err");
 }
 
+// --- GDELT rate-limit discipline -------------------------------------------
+// GDELT throttles by IP (roughly one request every few seconds). When it
+// throttles, it returns HTTP 429 WITHOUT the Access-Control-Allow-Origin
+// header, so the browser reports it as a "CORS missing" / network error even
+// though the real cause is too many requests. We avoid that by (a) enforcing a
+// minimum gap between our own calls, and (b) backing off after a 429.
+const GDELT_MIN_GAP_MS = 6000;      // don't fire faster than this
+let   gdeltLastCall     = 0;        // timestamp of last attempt
+let   gdeltCooldownUntil= 0;        // set after a 429
+
 async function runSearch(){
   const raw=document.getElementById("topic").value.trim();
   const span=document.getElementById("lookback").value;
@@ -719,6 +729,24 @@ async function runSearch(){
   const btn=document.getElementById("searchbtn");
   status.classList.remove("err");
   if(!raw){ status.textContent="Type a topic to search."; return; }
+
+  const now=Date.now();
+
+  // If we're in a post-429 cooldown, refuse early with a countdown.
+  if(now < gdeltCooldownUntil){
+    const wait=Math.ceil((gdeltCooldownUntil-now)/1000);
+    status.classList.add("err");
+    status.textContent="GDELT is rate-limiting this IP. Wait "+wait+"s before searching again.";
+    return;
+  }
+  // Enforce a minimum gap between our own requests.
+  if(now - gdeltLastCall < GDELT_MIN_GAP_MS){
+    const wait=Math.ceil((GDELT_MIN_GAP_MS-(now-gdeltLastCall))/1000);
+    status.textContent="Easy — wait "+wait+"s between searches (GDELT throttles rapid calls).";
+    return;
+  }
+  gdeltLastCall=now;
+
   btn.disabled=true; btn.textContent="…";
   status.textContent="Searching global coverage…";
 
@@ -738,10 +766,28 @@ async function runSearch(){
     res=await fetch(url);
     text=await res.text();
   }catch(err){
-    // Only a true network/CORS failure lands here.
+    // A 429 also lands here in some browsers, because the error response
+    // carries no CORS header and the fetch is rejected before status is read.
+    // Treat an opaque failure as a probable rate-limit and cool down.
     clearHeatmap();
     status.classList.add("err");
-    status.textContent="Couldn't reach GDELT (network/offline). Retry in a moment.";
+    gdeltCooldownUntil=Date.now()+30000;
+    status.textContent="GDELT blocked the request — almost certainly rate-limiting (HTTP 429). Waiting 30s; try again after that.";
+    btn.disabled=false; btn.textContent="Search"; return;
+  }
+
+  // Explicit 429 (when the browser does expose status): back off 30s.
+  if(res.status===429){
+    clearHeatmap();
+    status.classList.add("err");
+    gdeltCooldownUntil=Date.now()+30000;
+    status.textContent="GDELT returned 429 (too many requests). Cooling down 30s — search again after that.";
+    btn.disabled=false; btn.textContent="Search"; return;
+  }
+  if(!res.ok){
+    clearHeatmap();
+    status.classList.add("err");
+    status.textContent="GDELT returned HTTP "+res.status+". Try again shortly.";
     btn.disabled=false; btn.textContent="Search"; return;
   }
 
