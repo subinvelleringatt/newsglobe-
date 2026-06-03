@@ -329,102 +329,252 @@ ZM:"Africa/Lusaka",ZW:"Africa/Harare"
 };
 
 const PAPERS = {
-"732":{c:"Western Sahara",n:"Sahara Press Service",u:"https://www.spsrasd.info/en",d:"The Sahrawi Arab Democratic Republic's official news agency, free English edition.",code:"EH",lang:"en"},
-"_kosovo":{c:"Kosovo",n:"Prishtina Insight",u:"https://prishtinainsight.com",d:"Kosovo's leading English-language news magazine, free online.",code:"XK",lang:"en"},
-"_ncyprus":{c:"Northern Cyprus",n:"Cyprus Today",u:"https://www.cyprustodayonline.com",d:"The leading English-language newspaper in North Cyprus, free online.",code:"CT",lang:"en"},
-"_somaliland":{c:"Somaliland",n:"Somaliland Chronicle",u:"https://somalilandchronicle.com",d:"Independent Somaliland outlet in English with in-depth news and analysis.",code:"SL",lang:"en"},
-"8":{c:"Albania",n:"Top Channel",u:"https://top-channel.tv",d:"Albania's leading free news broadcaster online.",code:"AL",lang:"xx"},
-"51":{c:"Armenia",n:"Armenpress",u:"https://armenpress.am/eng",d:"Armenia's national news agency, free English edition.",code:"AM",lang:"en"},
+"732":{c:"Western Sahara",n:"Sahara Press Service",u:"https://www.spsrasd.info/en",d:"The Sahrawi Arab Democratic Republic's official news agency, free English edition.",code:"EH",lang:"en",alts:[
+  {n:"Western Sahara Resource Watch",u:"https://wsrw.org",d:"Western Sahara-focused outlet, free English coverage.",lang:"en"},{n:"ECSaharaui",u:"https://www.ecsaharaui.com",d:"Western Sahara news outlet, free online.",lang:"xx"}
+]},
+"_kosovo":{c:"Kosovo",n:"Prishtina Insight",u:"https://prishtinainsight.com",d:"Kosovo's leading English-language news magazine, free online.",code:"XK",lang:"en",alts:[
+  {n:"Kosovo 2.0",u:"https://kosovotwopointzero.com/en",d:"Kosovo independent magazine, free English edition.",lang:"en"},{n:"Koha Ditore",u:"https://www.koha.net",d:"Kosovo's leading daily, free online.",lang:"xx"}
+]},
+"_ncyprus":{c:"Northern Cyprus",n:"Cyprus Today",u:"https://www.cyprustodayonline.com",d:"The leading English-language newspaper in North Cyprus, free online.",code:"CT",lang:"en",alts:[
+  {n:"Kıbrıs Postası",u:"https://www.kibrispostasi.com",d:"Northern Cyprus news portal, free online.",lang:"xx"},{n:"LGC News",u:"https://www.lgcnews.com",d:"Northern Cyprus news in English, free online.",lang:"en"}
+]},
+"_somaliland":{c:"Somaliland",n:"Somaliland Chronicle",u:"https://somalilandchronicle.com",d:"Independent Somaliland outlet in English with in-depth news and analysis.",code:"SL",lang:"en",alts:[
+  {n:"Somaliland Standard",u:"https://somalilandstandard.com",d:"Somaliland news in English, free online.",lang:"en"},{n:"Saxafi Media",u:"https://saxafimedia.com",d:"Somaliland news and analysis, free online.",lang:"en"}
+]},
+"8":{c:"Albania",n:"Top Channel",u:"https://top-channel.tv",d:"Albania's leading free news broadcaster online.",code:"AL",lang:"xx",alts:[
+  {n:"Tirana Times",u:"https://www.tiranatimes.com",d:"Albania's English-language newspaper, free online.",lang:"en"},{n:"Euronews Albania",u:"https://euronews.al/en",d:"Albanian news with a free English edition.",lang:"en"}
+]},
+"51":{c:"Armenia",n:"Armenpress",u:"https://armenpress.am/eng",d:"Armenia's national news agency, free English edition.",code:"AM",lang:"en",alts:[
+  {n:"Civilnet",u:"https://www.civilnet.am/en",d:"Independent Armenian outlet, free English edition.",lang:"en"},{n:"PanARMENIAN",u:"https://www.panarmenian.net/eng",d:"Armenian news agency, free English edition.",lang:"en"}
+]},
 "31":{c:"Azerbaijan",n:"Trend News Agency",u:"https://en.trend.az",d:"Azerbaijan's leading free news agency, English edition.",code:"AZ",lang:"xx",alts:[
   {n:"APA",u:"https://apa.az/en",d:"Major Azerbaijani news agency, free English edition.",lang:"en"},
   {n:"AzerNews",u:"https://www.azernews.az",d:"English-language Azerbaijani daily, free online.",lang:"en"},
   {n:"Azertac",u:"https://azertag.az/en",d:"Azerbaijan's state news agency, free English edition.",lang:"en"}
 ]},
-"44":{c:"Bahamas",n:"The Tribune",u:"https://www.tribune242.com",d:"The Bahamas' leading daily, free online.",code:"BS",lang:"en"},
-"112":{c:"Belarus",n:"Nasha Niva",u:"https://nashaniva.com",d:"Independent Belarusian outlet, free.",code:"BY",lang:"xx"},
-"84":{c:"Belize",n:"Amandala",u:"https://amandala.com.bz",d:"Belize's most widely read newspaper, free online.",code:"BZ",lang:"xx"},
-"204":{c:"Benin",n:"La Nation",u:"https://lanationbenin.info",d:"Benin's national daily, free online.",code:"BJ",lang:"xx"},
-"64":{c:"Bhutan",n:"Kuensel",u:"https://kuenselonline.com",d:"Bhutan's national newspaper, free English edition.",code:"BT",lang:"en"},
-"68":{c:"Bolivia",n:"Página Siete",u:"https://www.paginasiete.bo",d:"Major Bolivian daily, free articles.",code:"BO",lang:"xx"},
-"70":{c:"Bosnia and Herzegovina",n:"Klix.ba",u:"https://www.klix.ba",d:"Bosnia's most-read free news portal.",code:"BA",lang:"xx"},
-"72":{c:"Botswana",n:"Mmegi",u:"https://www.mmegi.bw",d:"Botswana's leading independent daily, free.",code:"BW",lang:"xx"},
-"96":{c:"Brunei",n:"Borneo Bulletin",u:"https://borneobulletin.com.bn",d:"Brunei's English-language daily, free.",code:"BN",lang:"en"},
-"854":{c:"Burkina Faso",n:"Le Faso",u:"https://lefaso.net",d:"Burkina Faso's leading free news portal.",code:"BF",lang:"xx"},
-"120":{c:"Cameroon",n:"Cameroon Tribune",u:"https://www.cameroon-tribune.cm",d:"Cameroon's national daily, free online.",code:"CM",lang:"en"},
-"140":{c:"Central African Republic",n:"Corbeau News",u:"https://corbeaunews-centrafrique.org",d:"Independent CAR news outlet, free.",code:"CF",lang:"en"},
-"148":{c:"Chad",n:"Alwihda Info",u:"https://www.alwihdainfo.com",d:"Chad's leading free news portal.",code:"TD",lang:"xx"},
-"178":{c:"Republic of the Congo",n:"Les Dépêches de Brazzaville",u:"https://www.adiac-congo.com",d:"Congo-Brazzaville's national daily, free.",code:"CG",lang:"en"},
-"188":{c:"Costa Rica",n:"La Nación",u:"https://www.nacion.com",d:"Costa Rica's leading daily, free tier.",code:"CR",lang:"xx"},
-"192":{c:"Cuba",n:"Granma",u:"https://www.granma.cu/idiomas/ingles",d:"Cuba's national daily, free English edition.",code:"CU",lang:"en"},
-"196":{c:"Cyprus",n:"Cyprus Mail",u:"https://cyprus-mail.com",d:"Cyprus's English-language daily, free.",code:"CY",lang:"en"},
-"262":{c:"Djibouti",n:"La Nation",u:"https://www.lanationdj.com",d:"Djibouti's national daily, free online.",code:"DJ",lang:"en"},
-"214":{c:"Dominican Republic",n:"Diario Libre",u:"https://www.diariolibre.com",d:"Dominican Republic's most-read free daily.",code:"DO",lang:"xx"},
-"218":{c:"Ecuador",n:"El Universo",u:"https://www.eluniverso.com",d:"Ecuador's largest daily, free tier.",code:"EC",lang:"xx"},
-"222":{c:"El Salvador",n:"La Prensa Gráfica",u:"https://www.laprensagrafica.com",d:"El Salvador's leading daily, free.",code:"SV",lang:"xx"},
-"226":{c:"Equatorial Guinea",n:"Ahora EG",u:"https://www.ahoraeg.com",d:"Equatorial Guinea news outlet, free.",code:"GQ",lang:"en"},
-"232":{c:"Eritrea",n:"Eritrea Profile",u:"https://shabait.com",d:"Eritrea's state news outlet, free English edition.",code:"ER",lang:"en"},
+"44":{c:"Bahamas",n:"The Tribune",u:"https://www.tribune242.com",d:"The Bahamas' leading daily, free online.",code:"BS",lang:"en",alts:[
+  {n:"The Nassau Guardian",u:"https://www.thenassauguardian.com",d:"Bahamas' oldest daily, free online.",lang:"en"},{n:"Eyewitness News",u:"https://ewnews.com",d:"Bahamian free news outlet.",lang:"en"}
+]},
+"112":{c:"Belarus",n:"Nasha Niva",u:"https://nashaniva.com",d:"Independent Belarusian outlet, free.",code:"BY",lang:"xx",alts:[
+  {n:"Belsat",u:"https://belsat.eu/en",d:"Independent Belarusian broadcaster, free English edition.",lang:"en"},{n:"Zerkalo",u:"https://news.zerkalo.io",d:"Independent Belarusian outlet, free online.",lang:"xx"}
+]},
+"84":{c:"Belize",n:"Amandala",u:"https://amandala.com.bz",d:"Belize's most widely read newspaper, free online.",code:"BZ",lang:"xx",alts:[
+  {n:"Breaking Belize News",u:"https://www.breakingbelizenews.com",d:"Belizean free news portal.",lang:"en"},{n:"The San Pedro Sun",u:"https://www.sanpedrosun.com",d:"Belize news outlet, free online.",lang:"en"}
+]},
+"204":{c:"Benin",n:"La Nation",u:"https://lanationbenin.info",d:"Benin's national daily, free online.",code:"BJ",lang:"xx",alts:[
+  {n:"Banouto",u:"https://www.banouto.bj",d:"Beninese free news portal.",lang:"xx"},{n:"24 Heures au Bénin",u:"https://24haubenin.info",d:"Benin news outlet, free online.",lang:"xx"}
+]},
+"64":{c:"Bhutan",n:"Kuensel",u:"https://kuenselonline.com",d:"Bhutan's national newspaper, free English edition.",code:"BT",lang:"en",alts:[
+  {n:"BBS",u:"https://www.bbs.bt",d:"Bhutan Broadcasting Service, free English news.",lang:"en"},{n:"The Bhutanese",u:"https://thebhutanese.bt",d:"Bhutanese newspaper, free online.",lang:"en"}
+]},
+"68":{c:"Bolivia",n:"Página Siete",u:"https://www.paginasiete.bo",d:"Major Bolivian daily, free articles.",code:"BO",lang:"xx",alts:[
+  {n:"Los Tiempos",u:"https://www.lostiempos.com",d:"Major Bolivian daily, free tier.",lang:"xx"},{n:"El Deber",u:"https://eldeber.com.bo",d:"Bolivia's leading regional daily, free online.",lang:"xx"}
+]},
+"70":{c:"Bosnia and Herzegovina",n:"Klix.ba",u:"https://www.klix.ba",d:"Bosnia's most-read free news portal.",code:"BA",lang:"xx",alts:[
+  {n:"N1 BiH",u:"https://n1info.ba",d:"Regional broadcaster with free Bosnian coverage.",lang:"xx"},{n:"Oslobođenje",u:"https://www.oslobodjenje.ba",d:"Bosnia's oldest daily, free online.",lang:"xx"}
+]},
+"72":{c:"Botswana",n:"Mmegi",u:"https://www.mmegi.bw",d:"Botswana's leading independent daily, free.",code:"BW",lang:"xx",alts:[
+  {n:"Botswana Daily News",u:"https://dailynews.gov.bw",d:"Botswana's national daily, free online.",lang:"en"},{n:"The Voice",u:"https://thevoicebw.com",d:"Popular Botswana newspaper, free online.",lang:"en"}
+]},
+"96":{c:"Brunei",n:"Borneo Bulletin",u:"https://borneobulletin.com.bn",d:"Brunei's English-language daily, free.",code:"BN",lang:"en",alts:[
+  {n:"The Scoop",u:"https://thescoop.co",d:"Independent Brunei news outlet, free online.",lang:"en"},{n:"Rodok",u:"https://rodok.com.bn",d:"Bruneian news portal, free online.",lang:"en"}
+]},
+"854":{c:"Burkina Faso",n:"Le Faso",u:"https://lefaso.net",d:"Burkina Faso's leading free news portal.",code:"BF",lang:"xx",alts:[
+  {n:"Burkina24",u:"https://www.burkina24.com",d:"Burkina Faso free news portal.",lang:"xx"},{n:"Sidwaya",u:"https://www.sidwaya.info",d:"Burkina Faso's national daily, free online.",lang:"xx"}
+]},
+"120":{c:"Cameroon",n:"Cameroon Tribune",u:"https://www.cameroon-tribune.cm",d:"Cameroon's national daily, free online.",code:"CM",lang:"en",alts:[
+  {n:"Journal du Cameroun",u:"https://www.journalducameroun.com",d:"Cameroon news outlet with a free English edition.",lang:"en"},{n:"Mimi Mefo Info",u:"https://mimimefoinfos.com",d:"Independent Cameroonian outlet, free English edition.",lang:"en"}
+]},
+"140":{c:"Central African Republic",n:"Corbeau News",u:"https://corbeaunews-centrafrique.org",d:"Independent CAR news outlet, free.",code:"CF",lang:"en",alts:[
+  {n:"Radio Ndeke Luka",u:"https://www.radiondekeluka.org",d:"Central African Republic's leading free radio news.",lang:"xx"},{n:"Le Tchad",u:"https://lecentrafricain.net",d:"CAR news outlet, free online.",lang:"xx"}
+]},
+"148":{c:"Chad",n:"Alwihda Info",u:"https://www.alwihdainfo.com",d:"Chad's leading free news portal.",code:"TD",lang:"xx",alts:[
+  {n:"Tchad Infos",u:"https://tchadinfos.com",d:"Chad's leading free news portal.",lang:"xx"},{n:"Le Pays",u:"https://lepaystchad.com",d:"Chadian newspaper, free online.",lang:"xx"}
+]},
+"178":{c:"Republic of the Congo",n:"Les Dépêches de Brazzaville",u:"https://www.adiac-congo.com",d:"Congo-Brazzaville's national daily, free.",code:"CG",lang:"en",alts:[
+  {n:"La Semaine Africaine",u:"https://lasemaineafricaine.net",d:"Congo-Brazzaville's historic Catholic weekly, free online.",lang:"xx"},{n:"Vox Congo",u:"https://www.voxcongo.com",d:"Republic of the Congo news portal, free online.",lang:"xx"}
+]},
+"188":{c:"Costa Rica",n:"La Nación",u:"https://www.nacion.com",d:"Costa Rica's leading daily, free tier.",code:"CR",lang:"xx",alts:[
+  {n:"The Tico Times",u:"https://ticotimes.net",d:"Costa Rica's English-language outlet, free online.",lang:"en"},{n:"CRHoy",u:"https://www.crhoy.com",d:"Costa Rica's leading free news portal.",lang:"xx"}
+]},
+"192":{c:"Cuba",n:"Granma",u:"https://www.granma.cu/idiomas/ingles",d:"Cuba's national daily, free English edition.",code:"CU",lang:"en",alts:[
+  {n:"Cubadebate",u:"http://www.cubadebate.cu",d:"Cuban free news portal.",lang:"xx"},{n:"14ymedio",u:"https://www.14ymedio.com",d:"Independent Cuban outlet, free online.",lang:"xx"}
+]},
+"196":{c:"Cyprus",n:"Cyprus Mail",u:"https://cyprus-mail.com",d:"Cyprus's English-language daily, free.",code:"CY",lang:"en",alts:[
+  {n:"in-cyprus",u:"https://in-cyprus.philenews.com",d:"Cyprus English-language news, free online.",lang:"en"},{n:"Cyprus News Agency",u:"https://www.cna.org.cy/en",d:"Cyprus's national news agency, free English edition.",lang:"en"}
+]},
+"262":{c:"Djibouti",n:"La Nation",u:"https://www.lanationdj.com",d:"Djibouti's national daily, free online.",code:"DJ",lang:"en",alts:[
+  {n:"La Nation (Djibouti)",u:"https://www.lanation.dj",d:"Djibouti's national daily, free online.",lang:"xx"},{n:"ADI",u:"https://www.agencededjibouti.com",d:"Djibouti's news agency, free online.",lang:"xx"}
+]},
+"214":{c:"Dominican Republic",n:"Diario Libre",u:"https://www.diariolibre.com",d:"Dominican Republic's most-read free daily.",code:"DO",lang:"xx",alts:[
+  {n:"Listín Diario",u:"https://listindiario.com",d:"Dominican Republic's oldest daily, free online.",lang:"xx"},{n:"Dominican Today",u:"https://dominicantoday.com",d:"Dominican Republic news in English, free online.",lang:"en"}
+]},
+"218":{c:"Ecuador",n:"El Universo",u:"https://www.eluniverso.com",d:"Ecuador's largest daily, free tier.",code:"EC",lang:"xx",alts:[
+  {n:"El Comercio (Ecuador)",u:"https://www.elcomercio.com",d:"Ecuador's leading daily, free tier.",lang:"xx"},{n:"Primicias",u:"https://www.primicias.ec",d:"Ecuadorian free news portal.",lang:"xx"}
+]},
+"222":{c:"El Salvador",n:"La Prensa Gráfica",u:"https://www.laprensagrafica.com",d:"El Salvador's leading daily, free.",code:"SV",lang:"xx",alts:[
+  {n:"El Diario de Hoy",u:"https://www.elsalvador.com",d:"Major Salvadoran daily, free online.",lang:"xx"},{n:"El Faro",u:"https://elfaro.net",d:"Award-winning Salvadoran investigative outlet, free online.",lang:"xx"}
+]},
+"226":{c:"Equatorial Guinea",n:"Ahora EG",u:"https://www.ahoraeg.com",d:"Equatorial Guinea news outlet, free.",code:"GQ",lang:"en",alts:[
+  {n:"Diario Rombe",u:"https://www.diariorombe.es",d:"Equatorial Guinea news outlet, free online.",lang:"xx"},{n:"Guinea Ecuatorial Press",u:"https://www.guineaecuatorialpress.com",d:"Equatorial Guinea news portal, free online.",lang:"xx"}
+]},
+"232":{c:"Eritrea",n:"Eritrea Profile",u:"https://shabait.com",d:"Eritrea's state news outlet, free English edition.",code:"ER",lang:"en",alts:[
+  {n:"TesfaNews",u:"https://www.tesfanews.net",d:"Eritrea-focused news outlet, free online.",lang:"en"},{n:"Madote",u:"http://www.madote.com",d:"Eritrean news and analysis, free online.",lang:"en"}
+]},
 "242":{c:"Fiji",n:"The Fiji Times",u:"https://www.fijitimes.com.fj",d:"Fiji's oldest newspaper, free articles.",code:"FJ",lang:"en",alts:[
   {n:"FBC News",u:"https://www.fbcnews.com.fj",d:"Fiji Broadcasting Corporation's free news service.",lang:"en"},
   {n:"Fiji Sun",u:"https://fijisun.com.fj",d:"Major Fijian daily, free online.",lang:"en"}
 ]},
-"266":{c:"Gabon",n:"Gabon Review",u:"https://www.gabonreview.com",d:"Gabon's leading free news portal.",code:"GA",lang:"xx"},
-"270":{c:"Gambia",n:"The Point",u:"https://thepoint.gm",d:"The Gambia's leading independent daily, free.",code:"GM",lang:"en"},
-"268":{c:"Georgia",n:"Civil Georgia",u:"https://civil.ge/archives/category/en",d:"Georgia's leading free English news outlet.",code:"GE",lang:"en"},
-"304":{c:"Greenland",n:"Sermitsiaq",u:"https://www.sermitsiaq.ag",d:"Greenland's main newspaper, free online.",code:"GL",lang:"en"},
-"320":{c:"Guatemala",n:"Prensa Libre",u:"https://www.prensalibre.com",d:"Guatemala's leading daily, free.",code:"GT",lang:"xx"},
-"324":{c:"Guinea",n:"Guinéenews",u:"https://guineenews.org",d:"Guinea's leading free news portal.",code:"GN",lang:"xx"},
-"624":{c:"Guinea-Bissau",n:"O Democrata",u:"https://odemocratagb.com",d:"Guinea-Bissau news outlet, free.",code:"GW",lang:"xx"},
-"328":{c:"Guyana",n:"Stabroek News",u:"https://www.stabroeknews.com",d:"Guyana's leading independent daily, free.",code:"GY",lang:"en"},
-"332":{c:"Haiti",n:"Le Nouvelliste",u:"https://lenouvelliste.com",d:"Haiti's oldest daily, free online.",code:"HT",lang:"xx"},
-"340":{c:"Honduras",n:"La Prensa",u:"https://www.laprensa.hn",d:"Honduras's leading daily, free.",code:"HN",lang:"xx"},
-"388":{c:"Jamaica",n:"The Gleaner",u:"https://jamaica-gleaner.com",d:"Jamaica's oldest newspaper, free online.",code:"JM",lang:"en"},
+"266":{c:"Gabon",n:"Gabon Review",u:"https://www.gabonreview.com",d:"Gabon's leading free news portal.",code:"GA",lang:"xx",alts:[
+  {n:"Gabon Media Time",u:"https://gabonmediatime.com",d:"Gabonese free news portal.",lang:"xx"},{n:"L'Union",u:"https://www.union.sonapresse.com",d:"Gabon's national daily, free online.",lang:"xx"}
+]},
+"270":{c:"Gambia",n:"The Point",u:"https://thepoint.gm",d:"The Gambia's leading independent daily, free.",code:"GM",lang:"en",alts:[
+  {n:"Foroyaa",u:"https://foroyaa.net",d:"Gambian newspaper, free online.",lang:"en"},{n:"The Standard (Gambia)",u:"https://standard.gm",d:"Gambian daily, free online.",lang:"en"}
+]},
+"268":{c:"Georgia",n:"Civil Georgia",u:"https://civil.ge/archives/category/en",d:"Georgia's leading free English news outlet.",code:"GE",lang:"en",alts:[
+  {n:"Agenda.ge",u:"https://agenda.ge",d:"Georgian news in English, free online.",lang:"en"},{n:"OC Media",u:"https://oc-media.org",d:"Independent Caucasus outlet, free English edition.",lang:"en"}
+]},
+"304":{c:"Greenland",n:"Sermitsiaq",u:"https://www.sermitsiaq.ag",d:"Greenland's main newspaper, free online.",code:"GL",lang:"en",alts:[
+  {n:"KNR",u:"https://knr.gl",d:"Greenland's public broadcaster, free online.",lang:"xx"},{n:"Arctic Today",u:"https://www.arctictoday.com",d:"Arctic-focused outlet covering Greenland, free online.",lang:"en"}
+]},
+"320":{c:"Guatemala",n:"Prensa Libre",u:"https://www.prensalibre.com",d:"Guatemala's leading daily, free.",code:"GT",lang:"xx",alts:[
+  {n:"Prensa Comunitaria",u:"https://www.prensacomunitaria.org",d:"Guatemalan independent outlet, free online.",lang:"xx"},{n:"Soy502",u:"https://www.soy502.com",d:"Guatemalan free news portal.",lang:"xx"}
+]},
+"324":{c:"Guinea",n:"Guinéenews",u:"https://guineenews.org",d:"Guinea's leading free news portal.",code:"GN",lang:"xx",alts:[
+  {n:"Mediaguinee",u:"https://mediaguinee.com",d:"Guinean free news portal.",lang:"xx"},{n:"Guinee360",u:"https://guinee360.com",d:"Guinea news outlet, free online.",lang:"xx"}
+]},
+"624":{c:"Guinea-Bissau",n:"O Democrata",u:"https://odemocratagb.com",d:"Guinea-Bissau news outlet, free.",code:"GW",lang:"xx",alts:[
+  {n:"Guiné CONTACTO",u:"https://gcontacto.gw",d:"Guinea-Bissau news outlet, free online.",lang:"xx"},{n:"Bissau Digital",u:"https://www.bissaudigital.com",d:"Guinea-Bissau free news portal.",lang:"xx"}
+]},
+"328":{c:"Guyana",n:"Stabroek News",u:"https://www.stabroeknews.com",d:"Guyana's leading independent daily, free.",code:"GY",lang:"en",alts:[
+  {n:"Kaieteur News",u:"https://www.kaieteurnewsonline.com",d:"Guyanese daily, free online.",lang:"en"},{n:"Guyana Chronicle",u:"https://guyanachronicle.com",d:"Guyana's national daily, free online.",lang:"en"}
+]},
+"332":{c:"Haiti",n:"Le Nouvelliste",u:"https://lenouvelliste.com",d:"Haiti's oldest daily, free online.",code:"HT",lang:"xx",alts:[
+  {n:"Le National",u:"https://www.lenational.org",d:"Haitian daily, free online.",lang:"xx"},{n:"AyiboPost",u:"https://ayibopost.com",d:"Independent Haitian outlet, free online.",lang:"xx"}
+]},
+"340":{c:"Honduras",n:"La Prensa",u:"https://www.laprensa.hn",d:"Honduras's leading daily, free.",code:"HN",lang:"xx",alts:[
+  {n:"El Heraldo",u:"https://www.elheraldo.hn",d:"Major Honduran daily, free online.",lang:"xx"},{n:"Proceso Digital",u:"https://proceso.hn",d:"Honduran free news portal.",lang:"xx"}
+]},
+"388":{c:"Jamaica",n:"The Gleaner",u:"https://jamaica-gleaner.com",d:"Jamaica's oldest newspaper, free online.",code:"JM",lang:"en",alts:[
+  {n:"Jamaica Observer",u:"https://www.jamaicaobserver.com",d:"Jamaican daily, free online.",lang:"en"},{n:"Loop Jamaica",u:"https://jamaica.loopnews.com",d:"Jamaican free news portal.",lang:"en"}
+]},
 "417":{c:"Kyrgyzstan",n:"24.kg",u:"https://24.kg/english",d:"Kyrgyzstan's leading news agency, free English edition.",code:"KG",lang:"en",alts:[
   {n:"AKIpress",u:"https://akipress.com",d:"Major Kyrgyz news agency, free English edition.",lang:"en"},
   {n:"Kabar",u:"http://en.kabar.kg",d:"Kyrgyzstan's national news agency, free English edition.",lang:"en"}
 ]},
-"418":{c:"Laos",n:"Vientiane Times",u:"https://www.vientianetimes.org.la",d:"Laos's English-language daily, free.",code:"LA",lang:"en"},
-"426":{c:"Lesotho",n:"Lesotho Times",u:"https://lestimes.com",d:"Lesotho's leading independent weekly, free.",code:"LS",lang:"en"},
-"430":{c:"Liberia",n:"FrontPageAfrica",u:"https://frontpageafricaonline.com",d:"Liberia's leading independent outlet, free.",code:"LR",lang:"en"},
-"434":{c:"Libya",n:"Libya Herald",u:"https://libyaherald.com",d:"Libya's English-language news outlet, free.",code:"LY",lang:"en"},
-"442":{c:"Luxembourg",n:"Luxembourg Times",u:"https://www.luxtimes.lu",d:"Luxembourg's English-language news, free articles.",code:"LU",lang:"en"},
-"807":{c:"North Macedonia",n:"MIA",u:"https://mia.mk/en",d:"North Macedonia's national news agency, free English edition.",code:"MK",lang:"en"},
-"450":{c:"Madagascar",n:"L'Express de Madagascar",u:"https://lexpress.mg",d:"Madagascar's leading daily, free online.",code:"MG",lang:"xx"},
-"454":{c:"Malawi",n:"Nyasa Times",u:"https://www.nyasatimes.com",d:"Malawi's leading free online news source.",code:"MW",lang:"en"},
-"466":{c:"Mali",n:"Maliweb",u:"https://www.maliweb.net",d:"Mali's most-visited free news portal.",code:"ML",lang:"xx"},
-"478":{c:"Mauritania",n:"Sahara Media",u:"https://saharamedias.net",d:"Mauritania's leading free news outlet.",code:"MR",lang:"xx"},
-"498":{c:"Moldova",n:"Ziarul de Gardă",u:"https://www.zdg.md/en",d:"Moldova's leading investigative outlet, free English edition.",code:"MD",lang:"xx"},
-"496":{c:"Mongolia",n:"Montsame",u:"https://montsame.mn/en/",d:"Mongolia's national news agency, free English edition.",code:"MN",lang:"xx"},
-"499":{c:"Montenegro",n:"Vijesti",u:"https://www.vijesti.me",d:"Montenegro's leading independent daily, free.",code:"ME",lang:"xx"},
-"508":{c:"Mozambique",n:"Verdade",u:"https://verdade.co.mz",d:"Mozambique's free independent outlet.",code:"MZ",lang:"xx"},
-"516":{c:"Namibia",n:"The Namibian",u:"https://www.namibian.com.na",d:"Namibia's leading daily, free online.",code:"NA",lang:"en"},
-"558":{c:"Nicaragua",n:"La Prensa",u:"https://www.laprensani.com",d:"Nicaragua's leading independent daily, free.",code:"NI",lang:"en"},
-"562":{c:"Niger",n:"ActuNiger",u:"https://www.actuniger.com",d:"Niger's leading free news portal.",code:"NE",lang:"xx"},
-"408":{c:"North Korea",n:"NK News",u:"https://www.nknews.org",d:"Independent outlet covering North Korea, free articles.",code:"KP",lang:"en"},
-"275":{c:"Palestine",n:"Wafa",u:"https://english.wafa.ps",d:"Palestinian news agency, free English edition.",code:"PS",lang:"en"},
-"591":{c:"Panama",n:"La Prensa",u:"https://www.prensa.com",d:"Panama's leading daily, free tier.",code:"PA",lang:"xx"},
+"418":{c:"Laos",n:"Vientiane Times",u:"https://www.vientianetimes.org.la",d:"Laos's English-language daily, free.",code:"LA",lang:"en",alts:[
+  {n:"Laotian Times",u:"https://laotiantimes.com",d:"Laos news in English, free online.",lang:"en"},{n:"KPL",u:"https://kpl.gov.la/En/default.aspx",d:"Laos's national news agency, free English edition.",lang:"en"}
+]},
+"426":{c:"Lesotho",n:"Lesotho Times",u:"https://lestimes.com",d:"Lesotho's leading independent weekly, free.",code:"LS",lang:"en",alts:[
+  {n:"Public Eye",u:"https://www.publiceyenews.com",d:"Lesotho newspaper, free online.",lang:"en"},{n:"Lesotho Tribune",u:"https://lesothotribune.co.ls",d:"Lesotho news outlet, free online.",lang:"en"}
+]},
+"430":{c:"Liberia",n:"FrontPageAfrica",u:"https://frontpageafricaonline.com",d:"Liberia's leading independent outlet, free.",code:"LR",lang:"en",alts:[
+  {n:"Daily Observer (Liberia)",u:"https://www.liberianobserver.com",d:"Liberia's oldest daily, free online.",lang:"en"},{n:"New Dawn",u:"https://thenewdawnliberia.com",d:"Liberian newspaper, free online.",lang:"en"}
+]},
+"434":{c:"Libya",n:"Libya Herald",u:"https://libyaherald.com",d:"Libya's English-language news outlet, free.",code:"LY",lang:"en",alts:[
+  {n:"Libya Observer",u:"https://www.libyaobserver.ly",d:"Libyan news in English, free online.",lang:"en"},{n:"Libya Review",u:"https://libyareview.com",d:"Libya news outlet, free English edition.",lang:"en"}
+]},
+"442":{c:"Luxembourg",n:"Luxembourg Times",u:"https://www.luxtimes.lu",d:"Luxembourg's English-language news, free articles.",code:"LU",lang:"en",alts:[
+  {n:"RTL Today",u:"https://today.rtl.lu",d:"Luxembourg news in English, free online.",lang:"en"},{n:"Luxembourg Wort",u:"https://www.wort.lu/en",d:"Luxembourg daily, free English edition.",lang:"en"}
+]},
+"807":{c:"North Macedonia",n:"MIA",u:"https://mia.mk/en",d:"North Macedonia's national news agency, free English edition.",code:"MK",lang:"en",alts:[
+  {n:"Meta.mk",u:"https://meta.mk/en",d:"North Macedonia news in English, free online.",lang:"en"},{n:"Sloboden Pečat",u:"https://www.slobodenpecat.mk",d:"North Macedonian daily, free online.",lang:"xx"}
+]},
+"450":{c:"Madagascar",n:"L'Express de Madagascar",u:"https://lexpress.mg",d:"Madagascar's leading daily, free online.",code:"MG",lang:"xx",alts:[
+  {n:"Midi Madagasikara",u:"https://midi-madagasikara.mg",d:"Madagascar daily, free online.",lang:"xx"},{n:"Madagascar Tribune",u:"https://www.madagascar-tribune.com",d:"Madagascar news outlet, free online.",lang:"xx"}
+]},
+"454":{c:"Malawi",n:"Nyasa Times",u:"https://www.nyasatimes.com",d:"Malawi's leading free online news source.",code:"MW",lang:"en",alts:[
+  {n:"The Nation (Malawi)",u:"https://mwnation.com",d:"Malawi's leading daily, free online.",lang:"en"},{n:"Malawi24",u:"https://malawi24.com",d:"Malawian free news portal.",lang:"en"}
+]},
+"466":{c:"Mali",n:"Maliweb",u:"https://www.maliweb.net",d:"Mali's most-visited free news portal.",code:"ML",lang:"xx",alts:[
+  {n:"L'Essor",u:"https://www.essor.ml",d:"Mali's national daily, free online.",lang:"xx"},{n:"Bamada.net",u:"http://bamada.net",d:"Malian free news portal.",lang:"xx"}
+]},
+"478":{c:"Mauritania",n:"Sahara Media",u:"https://saharamedias.net",d:"Mauritania's leading free news outlet.",code:"MR",lang:"xx",alts:[
+  {n:"Alakhbar",u:"https://alakhbar.info",d:"Mauritanian news outlet, free online.",lang:"xx"},{n:"Le Calame",u:"https://lecalame.info",d:"Mauritanian newspaper, free online.",lang:"xx"}
+]},
+"498":{c:"Moldova",n:"Ziarul de Gardă",u:"https://www.zdg.md/en",d:"Moldova's leading investigative outlet, free English edition.",code:"MD",lang:"xx",alts:[
+  {n:"Moldova.org",u:"https://www.moldova.org",d:"Moldovan news in English, free online.",lang:"en"},{n:"Newsmaker",u:"https://newsmaker.md",d:"Independent Moldovan outlet, free online.",lang:"xx"}
+]},
+"496":{c:"Mongolia",n:"Montsame",u:"https://montsame.mn/en/",d:"Mongolia's national news agency, free English edition.",code:"MN",lang:"xx",alts:[
+  {n:"The UB Post",u:"https://theubposts.com",d:"Mongolia's English-language newspaper, free online.",lang:"en"},{n:"News.MN",u:"https://news.mn",d:"Mongolian free news portal.",lang:"xx"}
+]},
+"499":{c:"Montenegro",n:"Vijesti",u:"https://www.vijesti.me",d:"Montenegro's leading independent daily, free.",code:"ME",lang:"xx",alts:[
+  {n:"CdM",u:"https://www.cdm.me",d:"Montenegro free news portal.",lang:"xx"},{n:"Pobjeda",u:"https://www.pobjeda.me",d:"Montenegro's oldest daily, free online.",lang:"xx"}
+]},
+"508":{c:"Mozambique",n:"Verdade",u:"https://verdade.co.mz",d:"Mozambique's free independent outlet.",code:"MZ",lang:"xx",alts:[
+  {n:"Club of Mozambique",u:"https://clubofmozambique.com",d:"Mozambique news in English, free online.",lang:"en"},{n:"O País",u:"https://opais.co.mz",d:"Mozambican daily, free online.",lang:"xx"}
+]},
+"516":{c:"Namibia",n:"The Namibian",u:"https://www.namibian.com.na",d:"Namibia's leading daily, free online.",code:"NA",lang:"en",alts:[
+  {n:"New Era",u:"https://neweralive.na",d:"Namibia's national daily, free online.",lang:"en"},{n:"Windhoek Observer",u:"https://www.observer24.com.na",d:"Namibian newspaper, free online.",lang:"en"}
+]},
+"558":{c:"Nicaragua",n:"La Prensa",u:"https://www.laprensani.com",d:"Nicaragua's leading independent daily, free.",code:"NI",lang:"en",alts:[
+  {n:"Confidencial",u:"https://confidencial.digital",d:"Independent Nicaraguan outlet, free online.",lang:"xx"},{n:"La Prensa (English)",u:"https://www.laprensani.com/category/english",d:"Nicaragua news in English, free online.",lang:"en"}
+]},
+"562":{c:"Niger",n:"ActuNiger",u:"https://www.actuniger.com",d:"Niger's leading free news portal.",code:"NE",lang:"xx",alts:[
+  {n:"Niamey et les 2 jours",u:"https://www.niameyetles2jours.com",d:"Niger free news portal.",lang:"xx"},{n:"Aïr Info",u:"https://airinfoagadez.com",d:"Niger regional news outlet, free online.",lang:"xx"}
+]},
+"408":{c:"North Korea",n:"NK News",u:"https://www.nknews.org",d:"Independent outlet covering North Korea, free articles.",code:"KP",lang:"en",alts:[
+  {n:"KCNA Watch",u:"https://kcnawatch.org",d:"Aggregator of North Korean state media, free online.",lang:"en"},{n:"Daily NK",u:"https://www.dailynk.com/english",d:"Outlet covering North Korea from inside sources, free English edition.",lang:"en"}
+]},
+"275":{c:"Palestine",n:"Wafa",u:"https://english.wafa.ps",d:"Palestinian news agency, free English edition.",code:"PS",lang:"en",alts:[
+  {n:"Maan News Agency",u:"https://www.maannews.net/eng",d:"Palestinian news agency, free English edition.",lang:"en"},{n:"Middle East Eye (Palestine)",u:"https://www.middleeasteye.net",d:"Regional outlet with strong Palestine coverage, free online.",lang:"en"}
+]},
+"591":{c:"Panama",n:"La Prensa",u:"https://www.prensa.com",d:"Panama's leading daily, free tier.",code:"PA",lang:"xx",alts:[
+  {n:"TVN Noticias",u:"https://www.tvn-2.com",d:"Panama broadcaster, free online news.",lang:"xx"},{n:"La Estrella de Panamá",u:"https://www.laestrella.com.pa",d:"Panama's oldest daily, free online.",lang:"xx"}
+]},
 "598":{c:"Papua New Guinea",n:"Post-Courier",u:"https://www.postcourier.com.pg",d:"PNG's leading daily, free online.",code:"PG",lang:"en",alts:[
   {n:"The National",u:"https://www.thenational.com.pg",d:"PNG's widely-read daily, free online.",lang:"en"},
   {n:"PNG Loop",u:"https://www.looppng.com",d:"Popular PNG free news portal.",lang:"en"}
 ]},
-"600":{c:"Paraguay",n:"ABC Color",u:"https://www.abc.com.py",d:"Paraguay's leading daily, free.",code:"PY",lang:"xx"},
-"630":{c:"Puerto Rico",n:"El Nuevo Día",u:"https://www.elnuevodia.com",d:"Puerto Rico's largest daily, free tier.",code:"PR",lang:"en"},
-"646":{c:"Rwanda",n:"The New Times",u:"https://www.newtimes.co.rw",d:"Rwanda's leading English daily, free.",code:"RW",lang:"en"},
-"728":{c:"South Sudan",n:"Eye Radio",u:"https://www.eyeradio.org",d:"South Sudan's leading free news outlet.",code:"SS",lang:"en"},
-"694":{c:"Sierra Leone",n:"Awoko",u:"https://awokonewspaper.sl",d:"Sierra Leone's leading daily, free online.",code:"SL",lang:"en"},
-"703":{c:"Slovakia",n:"Denník N",u:"https://dennikn.sk",d:"Slovakia's leading daily, free articles.",code:"SK",lang:"xx"},
-"705":{c:"Slovenia",n:"RTV SLO MMC",u:"https://www.rtvslo.si",d:"Slovenia's public broadcaster, free online.",code:"SI",lang:"xx"},
-"706":{c:"Somalia",n:"Hiiraan Online",u:"https://www.hiiraan.com",d:"Somalia's most-visited free news portal.",code:"SO",lang:"xx"},
-"729":{c:"Sudan",n:"Sudan Tribune",u:"https://sudantribune.com",d:"Sudan's leading free English news outlet.",code:"SD",lang:"xx"},
-"740":{c:"Suriname",n:"de Ware Tijd",u:"https://www.dwtonline.com",d:"Suriname's leading daily, free online.",code:"SR",lang:"xx"},
-"760":{c:"Syria",n:"Enab Baladi",u:"https://english.enabbaladi.net",d:"Independent Syrian outlet, free English edition.",code:"SY",lang:"xx"},
-"158":{c:"Taiwan",n:"Taipei Times",u:"https://www.taipeitimes.com",d:"Taiwan's English-language daily, free.",code:"TW",lang:"en"},
+"600":{c:"Paraguay",n:"ABC Color",u:"https://www.abc.com.py",d:"Paraguay's leading daily, free.",code:"PY",lang:"xx",alts:[
+  {n:"Última Hora",u:"https://www.ultimahora.com",d:"Major Paraguayan daily, free online.",lang:"xx"},{n:"La Nación (Paraguay)",u:"https://www.lanacion.com.py",d:"Paraguayan daily, free online.",lang:"xx"}
+]},
+"630":{c:"Puerto Rico",n:"El Nuevo Día",u:"https://www.elnuevodia.com",d:"Puerto Rico's largest daily, free tier.",code:"PR",lang:"en",alts:[
+  {n:"Primera Hora",u:"https://www.primerahora.com",d:"Puerto Rican daily, free online.",lang:"xx"},{n:"The Weekly Journal",u:"https://www.theweeklyjournal.com",d:"Puerto Rico news in English, free online.",lang:"en"}
+]},
+"646":{c:"Rwanda",n:"The New Times",u:"https://www.newtimes.co.rw",d:"Rwanda's leading English daily, free.",code:"RW",lang:"en",alts:[
+  {n:"KT Press",u:"https://www.ktpress.rw",d:"Rwandan news in English, free online.",lang:"en"},{n:"Igihe",u:"https://en.igihe.com",d:"Rwanda's leading free news portal, English edition.",lang:"en"}
+]},
+"728":{c:"South Sudan",n:"Eye Radio",u:"https://www.eyeradio.org",d:"South Sudan's leading free news outlet.",code:"SS",lang:"en",alts:[
+  {n:"Radio Tamazuj",u:"https://www.radiotamazuj.org",d:"South Sudan news outlet, free English edition.",lang:"en"},{n:"Sudans Post",u:"https://www.sudanspost.com",d:"South Sudan news in English, free online.",lang:"en"}
+]},
+"694":{c:"Sierra Leone",n:"Awoko",u:"https://awokonewspaper.sl",d:"Sierra Leone's leading daily, free online.",code:"SL",lang:"en",alts:[
+  {n:"Sierra Leone Telegraph",u:"https://www.thesierraleonetelegraph.com",d:"Sierra Leone news in English, free online.",lang:"en"},{n:"Politico SL",u:"https://www.politicosl.com",d:"Sierra Leonean outlet, free online.",lang:"en"}
+]},
+"703":{c:"Slovakia",n:"Denník N",u:"https://dennikn.sk",d:"Slovakia's leading daily, free articles.",code:"SK",lang:"xx",alts:[
+  {n:"The Slovak Spectator",u:"https://spectator.sme.sk",d:"Slovakia news in English, free online.",lang:"en"},{n:"SME",u:"https://www.sme.sk",d:"Major Slovak daily, free tier.",lang:"xx"}
+]},
+"705":{c:"Slovenia",n:"RTV SLO MMC",u:"https://www.rtvslo.si",d:"Slovenia's public broadcaster, free online.",code:"SI",lang:"xx",alts:[
+  {n:"The Slovenia Times",u:"https://sloveniatimes.com",d:"Slovenia news in English, free online.",lang:"en"},{n:"Delo",u:"https://www.delo.si",d:"Slovenia's leading daily, free tier.",lang:"xx"}
+]},
+"706":{c:"Somalia",n:"Hiiraan Online",u:"https://www.hiiraan.com",d:"Somalia's most-visited free news portal.",code:"SO",lang:"xx",alts:[
+  {n:"Garowe Online",u:"https://www.garoweonline.com",d:"Somali news outlet, free English edition.",lang:"en"},{n:"Goobjoog News",u:"https://goobjoog.com/english",d:"Somali news outlet, free English edition.",lang:"en"}
+]},
+"729":{c:"Sudan",n:"Sudan Tribune",u:"https://sudantribune.com",d:"Sudan's leading free English news outlet.",code:"SD",lang:"xx",alts:[
+  {n:"Radio Dabanga",u:"https://www.dabangasudan.org/en",d:"Sudan news outlet, free English edition.",lang:"en"},{n:"Sudan War Monitor",u:"https://sudanwarmonitor.com",d:"Independent Sudan analysis, free online.",lang:"en"}
+]},
+"740":{c:"Suriname",n:"de Ware Tijd",u:"https://www.dwtonline.com",d:"Suriname's leading daily, free online.",code:"SR",lang:"xx",alts:[
+  {n:"Starnieuws",u:"https://www.starnieuws.com",d:"Suriname's leading free news portal.",lang:"xx"},{n:"Dagblad Suriname",u:"https://www.dbsuriname.com",d:"Surinamese daily, free online.",lang:"xx"}
+]},
+"760":{c:"Syria",n:"Enab Baladi",u:"https://english.enabbaladi.net",d:"Independent Syrian outlet, free English edition.",code:"SY",lang:"xx",alts:[
+  {n:"SANA",u:"https://sana.sy/en",d:"Syria's national news agency, free English edition.",lang:"en"},{n:"The Syrian Observer",u:"https://syrianobserver.com",d:"Syria news and translations in English, free online.",lang:"en"}
+]},
+"158":{c:"Taiwan",n:"Taipei Times",u:"https://www.taipeitimes.com",d:"Taiwan's English-language daily, free.",code:"TW",lang:"en",alts:[
+  {n:"Focus Taiwan",u:"https://focustaiwan.tw",d:"Taiwan's national news agency, free English edition.",lang:"en"},{n:"Taiwan News",u:"https://www.taiwannews.com.tw",d:"Taiwanese English-language outlet, free online.",lang:"en"}
+]},
 "762":{c:"Tajikistan",n:"Asia-Plus",u:"https://asiaplustj.info/en",d:"Tajikistan's leading free news agency, English edition.",code:"TJ",lang:"en",alts:[
   {n:"Avesta",u:"https://avesta.tj",d:"Tajik news agency with broad coverage, free online.",lang:"xx"},
   {n:"Khovar",u:"https://khovar.tj/eng",d:"Tajikistan's national news agency, free English edition.",lang:"en"}
 ]},
-"626":{c:"Timor-Leste",n:"Tatoli",u:"https://en.tatoli.tl",d:"Timor-Leste's national news agency, free English edition.",code:"TL",lang:"en"},
-"768":{c:"Togo",n:"Togo First",u:"https://www.togofirst.com",d:"Togo's leading free business news outlet.",code:"TG",lang:"en"},
-"780":{c:"Trinidad and Tobago",n:"Trinidad Guardian",u:"https://www.guardian.co.tt",d:"Trinidad and Tobago's leading daily, free.",code:"TT",lang:"en"},
+"626":{c:"Timor-Leste",n:"Tatoli",u:"https://en.tatoli.tl",d:"Timor-Leste's national news agency, free English edition.",code:"TL",lang:"en",alts:[
+  {n:"The Dili Weekly",u:"http://www.thediliweekly.com",d:"Timor-Leste news in English, free online.",lang:"en"},{n:"Tempo Timor",u:"https://tempotimor.com",d:"Timor-Leste news outlet, free online.",lang:"xx"}
+]},
+"768":{c:"Togo",n:"Togo First",u:"https://www.togofirst.com",d:"Togo's leading free business news outlet.",code:"TG",lang:"en",alts:[
+  {n:"Togo Breaking News",u:"https://www.togobreakingnews.info",d:"Togo free news portal.",lang:"xx"},{n:"Republicoftogo",u:"https://www.republicoftogo.com",d:"Togo news outlet, free online.",lang:"xx"}
+]},
+"780":{c:"Trinidad and Tobago",n:"Trinidad Guardian",u:"https://www.guardian.co.tt",d:"Trinidad and Tobago's leading daily, free.",code:"TT",lang:"en",alts:[
+  {n:"Trinidad Express",u:"https://trinidadexpress.com",d:"Trinidad and Tobago daily, free online.",lang:"en"},{n:"Newsday",u:"https://newsday.co.tt",d:"Trinidad and Tobago daily, free online.",lang:"en"}
+]},
 "795":{c:"Turkmenistan",n:"Turkmenistan.ru",u:"https://www.turkmenistan.ru",d:"Turkmenistan news outlet, free online.",code:"TM",lang:"xx",alts:[
   {n:"Turkmenportal",u:"https://turkmenportal.com/en",d:"Turkmenistan news and information portal, free English edition.",lang:"en"},
   {n:"Chronicles of Turkmenistan",u:"https://en.hronikatm.com",d:"Independent outlet covering Turkmenistan, free English edition.",lang:"en"}
@@ -434,10 +584,18 @@ const PAPERS = {
   {n:"Kun.uz",u:"https://kun.uz/en",d:"Popular Uzbek news outlet, free English edition.",lang:"en"},
   {n:"UzA",u:"https://uza.uz/en",d:"Uzbekistan's national news agency, free English edition.",lang:"en"}
 ]},
-"548":{c:"Vanuatu",n:"Vanuatu Daily Post",u:"https://www.dailypost.vu",d:"Vanuatu's leading daily, free online.",code:"VU",lang:"en"},
-"748":{c:"Eswatini",n:"Times of Eswatini",u:"https://www.times.co.sz",d:"Eswatini's leading daily, free online.",code:"SZ",lang:"en"},
-"90":{c:"Solomon Islands",n:"Solomon Star",u:"https://www.solomonstarnews.com",d:"Solomon Islands' leading daily, free online.",code:"SB",lang:"en"},
-"540":{c:"New Caledonia",n:"Les Nouvelles Calédoniennes",u:"https://www.lnc.nc",d:"New Caledonia's leading daily, free tier.",code:"NC",lang:"en"},
+"548":{c:"Vanuatu",n:"Vanuatu Daily Post",u:"https://www.dailypost.vu",d:"Vanuatu's leading daily, free online.",code:"VU",lang:"en",alts:[
+  {n:"Vanuatu Independent",u:"https://vanuatuindependent.com",d:"Vanuatu newspaper, free online.",lang:"en"},{n:"VBTC",u:"https://www.vbtc.vu",d:"Vanuatu public broadcaster, free online.",lang:"en"}
+]},
+"748":{c:"Eswatini",n:"Times of Eswatini",u:"https://www.times.co.sz",d:"Eswatini's leading daily, free online.",code:"SZ",lang:"en",alts:[
+  {n:"Eswatini Observer",u:"https://www.observer.org.sz",d:"Eswatini daily newspaper, free online.",lang:"en"},{n:"Swaziland News",u:"https://www.swazilandnews.co.za",d:"Independent Eswatini outlet, free online.",lang:"en"}
+]},
+"90":{c:"Solomon Islands",n:"Solomon Star",u:"https://www.solomonstarnews.com",d:"Solomon Islands' leading daily, free online.",code:"SB",lang:"en",alts:[
+  {n:"Solomon Times",u:"https://www.solomontimes.com",d:"Solomon Islands news in English, free online.",lang:"en"},{n:"SIBC",u:"https://www.sibconline.com.sb",d:"Solomon Islands Broadcasting Corporation, free online.",lang:"en"}
+]},
+"540":{c:"New Caledonia",n:"Les Nouvelles Calédoniennes",u:"https://www.lnc.nc",d:"New Caledonia's leading daily, free tier.",code:"NC",lang:"en",alts:[
+  {n:"Nouvelle-Calédonie la 1ère",u:"https://la1ere.francetvinfo.fr/nouvellecaledonie",d:"New Caledonia public broadcaster, free online.",lang:"xx"},{n:"Actu.nc",u:"https://actu.nc",d:"New Caledonia free news portal.",lang:"xx"}
+]},
 "840":{c:"United States",n:"USA Today",u:"https://www.usatoday.com",d:"Broad, accessible national daily with free web coverage of US and world news.",code:"US",lang:"en",alts:[
   {n:"NPR",u:"https://www.npr.org",d:"Public radio network with free, ad-light national and world coverage.",lang:"en"},
   {n:"The Associated Press",u:"https://apnews.com",d:"Wire service known for straight, free breaking-news reporting.",lang:"en"},
@@ -486,26 +644,62 @@ const PAPERS = {
   {n:"Corriere della Sera",u:"https://www.corriere.it",d:"Italy's leading daily, free tier.",lang:"xx"},
   {n:"ANSA",u:"https://www.ansa.it/english",d:"Italy's main news agency, free English edition.",lang:"en"}
 ]},
-"528":{c:"Netherlands",n:"NOS",u:"https://nos.nl",d:"Dutch public broadcaster — free, fast national news.",code:"NL",lang:"xx"},
-"56":{c:"Belgium",n:"VRT NWS",u:"https://www.vrt.be/vrtnws",d:"Flemish public-service free news.",code:"BE",lang:"xx"},
-"752":{c:"Sweden",n:"Aftonbladet",u:"https://www.aftonbladet.se",d:"Scandinavia's largest news site, free tier widely read.",code:"SE",lang:"xx"},
-"578":{c:"Norway",n:"NRK",u:"https://www.nrk.no",d:"Norway's public broadcaster, free online.",code:"NO",lang:"xx"},
-"208":{c:"Denmark",n:"DR Nyheder",u:"https://www.dr.dk/nyheder",d:"Danish public broadcaster — free national news.",code:"DK",lang:"xx"},
-"246":{c:"Finland",n:"Yle Uutiset",u:"https://yle.fi/uutiset",d:"Finland's public broadcaster, free.",code:"FI",lang:"xx"},
-"372":{c:"Ireland",n:"RTÉ News",u:"https://www.rte.ie/news",d:"Ireland's public broadcaster, free national coverage.",code:"IE",lang:"en"},
-"620":{c:"Portugal",n:"Público",u:"https://www.publico.pt",d:"Respected Portuguese daily with free articles.",code:"PT",lang:"xx"},
-"616":{c:"Poland",n:"Onet",u:"https://www.onet.pl",d:"Poland's most-visited free news portal.",code:"PL",lang:"xx"},
-"40":{c:"Austria",n:"ORF",u:"https://orf.at",d:"Austria's public broadcaster, free online.",code:"AT",lang:"xx"},
-"756":{c:"Switzerland",n:"SRF News",u:"https://www.srf.ch/news",d:"Swiss public broadcaster, free.",code:"CH",lang:"xx"},
-"300":{c:"Greece",n:"Kathimerini",u:"https://www.kathimerini.gr",d:"Greece's leading daily; English edition free.",code:"GR",lang:"en"},
-"203":{c:"Czechia",n:"iDNES.cz",u:"https://www.idnes.cz",d:"Czechia's top free news portal.",code:"CZ",lang:"xx"},
-"348":{c:"Hungary",n:"Index.hu",u:"https://index.hu",d:"Major Hungarian free news site.",code:"HU",lang:"xx"},
-"642":{c:"Romania",n:"Digi24",u:"https://www.digi24.ro",d:"Leading Romanian free news outlet.",code:"RO",lang:"xx"},
+"528":{c:"Netherlands",n:"NOS",u:"https://nos.nl",d:"Dutch public broadcaster — free, fast national news.",code:"NL",lang:"xx",alts:[
+  {n:"DutchNews.nl",u:"https://www.dutchnews.nl",d:"Netherlands news in English, free online.",lang:"en"},{n:"NRC",u:"https://www.nrc.nl",d:"Dutch quality daily, free tier.",lang:"xx"}
+]},
+"56":{c:"Belgium",n:"VRT NWS",u:"https://www.vrt.be/vrtnws",d:"Flemish public-service free news.",code:"BE",lang:"xx",alts:[
+  {n:"RTBF Info",u:"https://www.rtbf.be/info",d:"Belgium's French-language public broadcaster, free online.",lang:"xx"},{n:"The Brussels Times",u:"https://www.brusselstimes.com",d:"Belgium's English-language news outlet, free online.",lang:"en"}
+]},
+"752":{c:"Sweden",n:"Aftonbladet",u:"https://www.aftonbladet.se",d:"Scandinavia's largest news site, free tier widely read.",code:"SE",lang:"xx",alts:[
+  {n:"The Local Sweden",u:"https://www.thelocal.se",d:"Sweden news in English, free articles.",lang:"en"},{n:"Dagens Nyheter",u:"https://www.dn.se",d:"Sweden's largest morning daily, free tier.",lang:"xx"}
+]},
+"578":{c:"Norway",n:"NRK",u:"https://www.nrk.no",d:"Norway's public broadcaster, free online.",code:"NO",lang:"xx",alts:[
+  {n:"Aftenposten",u:"https://www.aftenposten.no",d:"Norway's largest daily, free tier.",lang:"xx"},{n:"The Norway Today",u:"https://norwaytoday.info",d:"Norway news in English, free online.",lang:"en"}
+]},
+"208":{c:"Denmark",n:"DR Nyheder",u:"https://www.dr.dk/nyheder",d:"Danish public broadcaster — free national news.",code:"DK",lang:"xx",alts:[
+  {n:"The Local Denmark",u:"https://www.thelocal.dk",d:"Danish news in English, free articles.",lang:"en"},{n:"Politiken",u:"https://politiken.dk",d:"Major Danish daily, free tier.",lang:"xx"}
+]},
+"246":{c:"Finland",n:"Yle Uutiset",u:"https://yle.fi/uutiset",d:"Finland's public broadcaster, free.",code:"FI",lang:"xx",alts:[
+  {n:"Helsingin Sanomat",u:"https://www.hs.fi",d:"Finland's largest daily, free tier.",lang:"xx"},{n:"Yle News (English)",u:"https://yle.fi/news",d:"Finnish public broadcaster, free English edition.",lang:"en"}
+]},
+"372":{c:"Ireland",n:"RTÉ News",u:"https://www.rte.ie/news",d:"Ireland's public broadcaster, free national coverage.",code:"IE",lang:"en",alts:[
+  {n:"The Irish Times",u:"https://www.irishtimes.com",d:"Ireland's paper of record, free tier.",lang:"en"},{n:"Irish Independent",u:"https://www.independent.ie",d:"Ireland's largest-selling daily, free tier.",lang:"en"}
+]},
+"620":{c:"Portugal",n:"Público",u:"https://www.publico.pt",d:"Respected Portuguese daily with free articles.",code:"PT",lang:"xx",alts:[
+  {n:"Diário de Notícias",u:"https://www.dn.pt",d:"Portugal's historic daily, free tier.",lang:"xx"},{n:"The Portugal News",u:"https://www.theportugalnews.com",d:"Portugal news in English, free online.",lang:"en"}
+]},
+"616":{c:"Poland",n:"Onet",u:"https://www.onet.pl",d:"Poland's most-visited free news portal.",code:"PL",lang:"xx",alts:[
+  {n:"Notes from Poland",u:"https://notesfrompoland.com",d:"Poland news in English, free online.",lang:"en"},{n:"TVN24",u:"https://tvn24.pl",d:"Polish news broadcaster, free online.",lang:"xx"}
+]},
+"40":{c:"Austria",n:"ORF",u:"https://orf.at",d:"Austria's public broadcaster, free online.",code:"AT",lang:"xx",alts:[
+  {n:"Der Standard",u:"https://www.derstandard.at",d:"Austria's leading daily, free tier.",lang:"xx"},{n:"Die Presse",u:"https://www.diepresse.com",d:"Major Austrian daily, free articles.",lang:"xx"}
+]},
+"756":{c:"Switzerland",n:"SRF News",u:"https://www.srf.ch/news",d:"Swiss public broadcaster, free.",code:"CH",lang:"xx",alts:[
+  {n:"swissinfo",u:"https://www.swissinfo.ch/eng",d:"Switzerland's public international service, free English edition.",lang:"en"},{n:"Neue Zürcher Zeitung",u:"https://www.nzz.ch",d:"Switzerland's paper of record, free tier.",lang:"xx"}
+]},
+"300":{c:"Greece",n:"Kathimerini",u:"https://www.kathimerini.gr",d:"Greece's leading daily; English edition free.",code:"GR",lang:"en",alts:[
+  {n:"ekathimerini",u:"https://www.ekathimerini.com",d:"Kathimerini's free English edition.",lang:"en"},{n:"To Vima",u:"https://www.tovima.gr",d:"Major Greek daily, free tier.",lang:"xx"}
+]},
+"203":{c:"Czechia",n:"iDNES.cz",u:"https://www.idnes.cz",d:"Czechia's top free news portal.",code:"CZ",lang:"xx",alts:[
+  {n:"Expats.cz",u:"https://www.expats.cz/news",d:"Czech news in English, free online.",lang:"en"},{n:"Radio Prague International",u:"https://english.radio.cz",d:"Czech public broadcaster, free English edition.",lang:"en"}
+]},
+"348":{c:"Hungary",n:"Index.hu",u:"https://index.hu",d:"Major Hungarian free news site.",code:"HU",lang:"xx",alts:[
+  {n:"Telex",u:"https://telex.hu",d:"Independent Hungarian outlet, free online.",lang:"xx"},{n:"Hungary Today",u:"https://hungarytoday.hu",d:"Hungarian news in English, free online.",lang:"en"}
+]},
+"642":{c:"Romania",n:"Digi24",u:"https://www.digi24.ro",d:"Leading Romanian free news outlet.",code:"RO",lang:"xx",alts:[
+  {n:"Romania Insider",u:"https://www.romania-insider.com",d:"Romania news in English, free online.",lang:"en"},{n:"G4Media",u:"https://www.g4media.ro",d:"Independent Romanian outlet, free online.",lang:"xx"}
+]},
 "643":{c:"Russia",n:"Meduza",u:"https://meduza.io",d:"Independent Russian-language outlet, free to read.",code:"RU",lang:"xx",alts:[
   {n:"The Moscow Times",u:"https://www.themoscowtimes.com",d:"Independent English-language outlet covering Russia, free online.",lang:"en"}
+,
+  {n:"Novaya Gazeta Europe",u:"https://novayagazeta.eu/en",d:"Independent Russian outlet in exile, free English edition.",lang:"en"}
 ]},
-"804":{c:"Ukraine",n:"Ukrainska Pravda",u:"https://www.pravda.com.ua",d:"Ukraine's leading independent daily, free online.",code:"UA",lang:"xx"},
-"792":{c:"Turkey",n:"Hürriyet Daily News",u:"https://www.hurriyetdailynews.com",d:"Turkey's English-language daily, free.",code:"TR",lang:"xx"},
+"804":{c:"Ukraine",n:"Ukrainska Pravda",u:"https://www.pravda.com.ua",d:"Ukraine's leading independent daily, free online.",code:"UA",lang:"xx",alts:[
+  {n:"Kyiv Independent",u:"https://kyivindependent.com",d:"Ukraine's English-language outlet, free online.",lang:"en"},{n:"Kyiv Post",u:"https://www.kyivpost.com",d:"Ukraine's oldest English daily, free online.",lang:"en"}
+]},
+"792":{c:"Turkey",n:"Hürriyet Daily News",u:"https://www.hurriyetdailynews.com",d:"Turkey's English-language daily, free.",code:"TR",lang:"xx",alts:[
+  {n:"Daily Sabah",u:"https://www.dailysabah.com",d:"Turkish English-language daily, free online.",lang:"en"},{n:"Bianet",u:"https://bianet.org/english",d:"Independent Turkish outlet, free English edition.",lang:"en"}
+]},
 "784":{c:"United Arab Emirates",n:"Khaleej Times",u:"https://www.khaleejtimes.com",d:"One of the UAE's oldest English dailies; free online.",code:"AE",lang:"en",alts:[
   {n:"Gulf News",u:"https://gulfnews.com",d:"Major UAE English daily with broad regional coverage, free online.",lang:"en"},
   {n:"The National",u:"https://www.thenationalnews.com",d:"Abu Dhabi-based English daily known for regional and global reporting.",lang:"en"}
@@ -514,7 +708,9 @@ const PAPERS = {
   {n:"Al Arabiya English",u:"https://english.alarabiya.net",d:"Pan-Arab broadcaster's free English edition.",lang:"en"},
   {n:"Saudi Gazette",u:"https://saudigazette.com.sa",d:"English-language Saudi daily, free online.",lang:"en"}
 ]},
-"376":{c:"Israel",n:"The Times of Israel",u:"https://www.timesofisrael.com",d:"Free English-language Israeli news outlet.",code:"IL",lang:"en"},
+"376":{c:"Israel",n:"The Times of Israel",u:"https://www.timesofisrael.com",d:"Free English-language Israeli news outlet.",code:"IL",lang:"en",alts:[
+  {n:"Haaretz",u:"https://www.haaretz.com",d:"Israel's oldest daily, free English tier.",lang:"en"},{n:"The Jerusalem Post",u:"https://www.jpost.com",d:"Israeli English-language daily, free online.",lang:"en"}
+]},
 "818":{c:"Egypt",n:"Ahram Online",u:"https://english.ahram.org.eg",d:"English edition of Egypt's flagship daily, free.",code:"EG",lang:"en",alts:[
   {n:"Egypt Independent",u:"https://www.egyptindependent.com",d:"English-language Egyptian outlet, free online.",lang:"en"},
   {n:"Mada Masr",u:"https://www.madamasr.com/en",d:"Independent Egyptian outlet known for in-depth reporting, free.",lang:"en"}
@@ -549,12 +745,24 @@ const PAPERS = {
   {n:"NHK World-Japan",u:"https://www3.nhk.or.jp/nhkworld/en/news",d:"Public broadcaster's free English news service.",lang:"en"},
   {n:"The Asahi Shimbun",u:"https://www.asahi.com/ajw",d:"Major Japanese daily, free English edition.",lang:"en"}
 ]},
-"410":{c:"South Korea",n:"The Korea Herald",u:"https://www.koreaherald.com",d:"Korea's leading English daily, free.",code:"KR",lang:"en"},
-"764":{c:"Thailand",n:"Bangkok Post",u:"https://www.bangkokpost.com",d:"Thailand's leading English daily, free articles.",code:"TH",lang:"en"},
-"704":{c:"Vietnam",n:"VnExpress",u:"https://e.vnexpress.net",d:"Vietnam's most-read news site, English edition free.",code:"VN",lang:"en"},
-"608":{c:"Philippines",n:"Philippine Daily Inquirer",u:"https://www.inquirer.net",d:"The Philippines' leading daily, free online.",code:"PH",lang:"en"},
-"360":{c:"Indonesia",n:"The Jakarta Post",u:"https://www.thejakartapost.com",d:"Indonesia's English daily, free tier.",code:"ID",lang:"en"},
-"458":{c:"Malaysia",n:"The Star",u:"https://www.thestar.com.my",d:"Malaysia's leading English daily, free.",code:"MY",lang:"en"},
+"410":{c:"South Korea",n:"The Korea Herald",u:"https://www.koreaherald.com",d:"Korea's leading English daily, free.",code:"KR",lang:"en",alts:[
+  {n:"Yonhap News",u:"https://en.yna.co.kr",d:"South Korea's national news agency, free English edition.",lang:"en"},{n:"The Korea Times",u:"https://www.koreatimes.co.kr",d:"Korea's oldest English daily, free online.",lang:"en"}
+]},
+"764":{c:"Thailand",n:"Bangkok Post",u:"https://www.bangkokpost.com",d:"Thailand's leading English daily, free articles.",code:"TH",lang:"en",alts:[
+  {n:"The Nation Thailand",u:"https://www.nationthailand.com",d:"Thai English-language daily, free online.",lang:"en"},{n:"Thai PBS World",u:"https://www.thaipbsworld.com",d:"Thai public broadcaster, free English edition.",lang:"en"}
+]},
+"704":{c:"Vietnam",n:"VnExpress",u:"https://e.vnexpress.net",d:"Vietnam's most-read news site, English edition free.",code:"VN",lang:"en",alts:[
+  {n:"Tuoi Tre News",u:"https://tuoitrenews.vn",d:"Vietnamese outlet, free English edition.",lang:"en"},{n:"Vietnam News",u:"https://vietnamnews.vn",d:"Vietnam's national English daily, free online.",lang:"en"}
+]},
+"608":{c:"Philippines",n:"Philippine Daily Inquirer",u:"https://www.inquirer.net",d:"The Philippines' leading daily, free online.",code:"PH",lang:"en",alts:[
+  {n:"Rappler",u:"https://www.rappler.com",d:"Philippine online outlet, free.",lang:"en"},{n:"GMA News Online",u:"https://www.gmanetwork.com/news",d:"Philippine broadcaster, free online news.",lang:"en"}
+]},
+"360":{c:"Indonesia",n:"The Jakarta Post",u:"https://www.thejakartapost.com",d:"Indonesia's English daily, free tier.",code:"ID",lang:"en",alts:[
+  {n:"Tempo.co",u:"https://en.tempo.co",d:"Indonesian outlet with a free English edition.",lang:"en"},{n:"Kompas",u:"https://www.kompas.com",d:"Indonesia's leading daily, free tier.",lang:"xx"},{n:"Antara News",u:"https://en.antaranews.com",d:"Indonesia's national news agency, free English edition.",lang:"en"}
+]},
+"458":{c:"Malaysia",n:"The Star",u:"https://www.thestar.com.my",d:"Malaysia's leading English daily, free.",code:"MY",lang:"en",alts:[
+  {n:"New Straits Times",u:"https://www.nst.com.my",d:"Malaysia's oldest English daily, free online.",lang:"en"},{n:"Malay Mail",u:"https://www.malaymail.com",d:"Malaysian free English news portal.",lang:"en"},{n:"Free Malaysia Today",u:"https://www.freemalaysiatoday.com",d:"Independent Malaysian outlet, free online.",lang:"en"}
+]},
 "702":{c:"Singapore",n:"The Straits Times",u:"https://www.straitstimes.com",d:"Singapore's flagship daily; some free articles.",code:"SG",lang:"en",alts:[
   {n:"CNA (Channel NewsAsia)",u:"https://www.channelnewsasia.com",d:"Asia-focused broadcaster with free online news.",lang:"en"},
   {n:"TODAY",u:"https://www.todayonline.com",d:"Free Singapore news outlet.",lang:"en"}
@@ -563,45 +771,105 @@ const PAPERS = {
   {n:"The Express Tribune",u:"https://tribune.com.pk",d:"English daily partnered with international media, free online.",lang:"en"},
   {n:"Geo News",u:"https://www.geo.tv",d:"Major broadcaster with free English and Urdu coverage.",lang:"en"}
 ]},
-"50":{c:"Bangladesh",n:"The Daily Star",u:"https://www.thedailystar.net",d:"Bangladesh's leading English daily, free.",code:"BD",lang:"en"},
-"144":{c:"Sri Lanka",n:"Daily Mirror",u:"https://www.dailymirror.lk",d:"Sri Lanka's leading English daily, free.",code:"LK",lang:"en"},
-"4":{c:"Afghanistan",n:"TOLOnews",u:"https://tolonews.com",d:"Afghanistan's leading free news network.",code:"AF",lang:"en"},
-"364":{c:"Iran",n:"Tehran Times",u:"https://www.tehrantimes.com",d:"Iran's English-language daily, free.",code:"IR",lang:"en"},
-"368":{c:"Iraq",n:"Rudaw",u:"https://www.rudaw.net/english",d:"Widely-read free outlet covering Iraq and the region.",code:"IQ",lang:"en"},
+"50":{c:"Bangladesh",n:"The Daily Star",u:"https://www.thedailystar.net",d:"Bangladesh's leading English daily, free.",code:"BD",lang:"en",alts:[
+  {n:"The Business Standard",u:"https://www.tbsnews.net",d:"Bangladeshi English daily, free online.",lang:"en"},{n:"bdnews24",u:"https://bdnews24.com/english",d:"Bangladesh's first online newspaper, free English edition.",lang:"en"}
+]},
+"144":{c:"Sri Lanka",n:"Daily Mirror",u:"https://www.dailymirror.lk",d:"Sri Lanka's leading English daily, free.",code:"LK",lang:"en",alts:[
+  {n:"Daily FT",u:"https://www.ft.lk",d:"Sri Lankan business daily, free online.",lang:"en"},{n:"NewsFirst",u:"https://www.newsfirst.lk",d:"Sri Lanka's leading free news portal, English edition.",lang:"en"}
+]},
+"4":{c:"Afghanistan",n:"TOLOnews",u:"https://tolonews.com",d:"Afghanistan's leading free news network.",code:"AF",lang:"en",alts:[
+  {n:"Ariana News",u:"https://www.ariananews.af",d:"Afghan news network, free English coverage.",lang:"en"},{n:"Pajhwok Afghan News",u:"https://pajhwok.com/en",d:"Independent Afghan news agency, free English edition.",lang:"en"}
+]},
+"364":{c:"Iran",n:"Tehran Times",u:"https://www.tehrantimes.com",d:"Iran's English-language daily, free.",code:"IR",lang:"en",alts:[
+  {n:"Press TV",u:"https://www.presstv.ir",d:"Iran's English-language broadcaster, free online.",lang:"en"},{n:"IRNA",u:"https://en.irna.ir",d:"Iran's national news agency, free English edition.",lang:"en"}
+]},
+"368":{c:"Iraq",n:"Rudaw",u:"https://www.rudaw.net/english",d:"Widely-read free outlet covering Iraq and the region.",code:"IQ",lang:"en",alts:[
+  {n:"Iraqi News",u:"https://www.iraqinews.com",d:"Iraq news in English, free online.",lang:"en"},{n:"Shafaq News",u:"https://shafaq.com/en",d:"Iraqi news agency, free English edition.",lang:"en"}
+]},
 "76":{c:"Brazil",n:"Folha de S.Paulo",u:"https://www.folha.uol.com.br",d:"Brazil's largest daily; some free articles.",code:"BR",lang:"xx",alts:[
   {n:"G1 (Globo)",u:"https://g1.globo.com",d:"Brazil's most-visited free news portal.",lang:"xx"},
   {n:"O Globo",u:"https://oglobo.globo.com",d:"Major Rio-based daily, free tier.",lang:"xx"}
 ]},
-"32":{c:"Argentina",n:"Clarín",u:"https://www.clarin.com",d:"Argentina's largest daily, free tier.",code:"AR",lang:"xx"},
-"152":{c:"Chile",n:"Emol",u:"https://www.emol.com",d:"Chile's leading free news portal.",code:"CL",lang:"xx"},
-"170":{c:"Colombia",n:"El Tiempo",u:"https://www.eltiempo.com",d:"Colombia's largest daily, free articles.",code:"CO",lang:"xx"},
-"604":{c:"Peru",n:"El Comercio",u:"https://elcomercio.pe",d:"Peru's paper of record, free tier.",code:"PE",lang:"xx"},
-"484":{c:"Mexico",n:"El Universal",u:"https://www.eluniversal.com.mx",d:"One of Mexico's largest dailies, free.",code:"MX",lang:"xx"},
-"862":{c:"Venezuela",n:"El Nacional",u:"https://www.elnacional.com",d:"Major Venezuelan daily, free online.",code:"VE",lang:"xx"},
-"858":{c:"Uruguay",n:"El País",u:"https://www.elpais.com.uy",d:"Uruguay's leading daily, free.",code:"UY",lang:"xx"},
-"100":{c:"Bulgaria",n:"Dnevnik",u:"https://www.dnevnik.bg",d:"Bulgarian daily, free articles.",code:"BG",lang:"xx"},
-"191":{c:"Croatia",n:"Index.hr",u:"https://www.index.hr",d:"Croatia's most-read free news portal.",code:"HR",lang:"xx"},
-"688":{c:"Serbia",n:"B92",u:"https://www.b92.net",d:"Serbia's leading free news site.",code:"RS",lang:"xx"},
-"440":{c:"Lithuania",n:"Delfi",u:"https://www.delfi.lt",d:"Baltic region's top free news portal.",code:"LT",lang:"xx"},
-"233":{c:"Estonia",n:"ERR News",u:"https://news.err.ee",d:"Estonia's public broadcaster, free English news.",code:"EE",lang:"en"},
-"428":{c:"Latvia",n:"LSM",u:"https://eng.lsm.lv",d:"Latvia's public-media free news in English.",code:"LV",lang:"en"},
-"352":{c:"Iceland",n:"RÚV",u:"https://www.ruv.is",d:"Iceland's public broadcaster, free.",code:"IS",lang:"en"},
-"887":{c:"Yemen",n:"Al-Masdar",u:"https://www.almasdaronline.com",d:"Independent Yemeni news source, free.",code:"YE",lang:"en"},
-"414":{c:"Kuwait",n:"Kuwait Times",u:"https://www.kuwaittimes.com",d:"Kuwait's first English daily, free.",code:"KW",lang:"en"},
-"634":{c:"Qatar",n:"The Peninsula",u:"https://thepeninsulaqatar.com",d:"Qatar English daily, free.",code:"QA",lang:"en"},
-"512":{c:"Oman",n:"Times of Oman",u:"https://timesofoman.com",d:"Oman's leading English daily, free.",code:"OM",lang:"en"},
-"48":{c:"Bahrain",n:"Gulf Daily News",u:"https://www.gdnonline.com",d:"Bahrain's English daily, free.",code:"BH",lang:"en"},
-"400":{c:"Jordan",n:"The Jordan Times",u:"https://jordantimes.com",d:"Jordan's English daily, free.",code:"JO",lang:"en"},
-"422":{c:"Lebanon",n:"L'Orient Today",u:"https://today.lorientlejour.com",d:"Lebanon's English news service, free articles.",code:"LB",lang:"en"},
+"32":{c:"Argentina",n:"Clarín",u:"https://www.clarin.com",d:"Argentina's largest daily, free tier.",code:"AR",lang:"xx",alts:[
+  {n:"La Nación",u:"https://www.lanacion.com.ar",d:"Argentina's paper of record, free tier.",lang:"xx"},{n:"Infobae",u:"https://www.infobae.com",d:"Argentina's most-read free news portal.",lang:"xx"}
+]},
+"152":{c:"Chile",n:"Emol",u:"https://www.emol.com",d:"Chile's leading free news portal.",code:"CL",lang:"xx",alts:[
+  {n:"La Tercera",u:"https://www.latercera.com",d:"Major Chilean daily, free tier.",lang:"xx"},{n:"BioBioChile",u:"https://www.biobiochile.cl",d:"Chile's most-read free news portal.",lang:"xx"}
+]},
+"170":{c:"Colombia",n:"El Tiempo",u:"https://www.eltiempo.com",d:"Colombia's largest daily, free articles.",code:"CO",lang:"xx",alts:[
+  {n:"El Espectador",u:"https://www.elespectador.com",d:"Colombia's oldest daily, free tier.",lang:"xx"},{n:"Semana",u:"https://www.semana.com",d:"Major Colombian newsmagazine, free online.",lang:"xx"}
+]},
+"604":{c:"Peru",n:"El Comercio",u:"https://elcomercio.pe",d:"Peru's paper of record, free tier.",code:"PE",lang:"xx",alts:[
+  {n:"La República",u:"https://larepublica.pe",d:"Peruvian daily, free online.",lang:"xx"},{n:"RPP Noticias",u:"https://rpp.pe",d:"Peru's leading free news radio portal.",lang:"xx"}
+]},
+"484":{c:"Mexico",n:"El Universal",u:"https://www.eluniversal.com.mx",d:"One of Mexico's largest dailies, free.",code:"MX",lang:"xx",alts:[
+  {n:"Milenio",u:"https://www.milenio.com",d:"Major Mexican daily, free online.",lang:"xx"},{n:"Reforma",u:"https://www.reforma.com",d:"Influential Mexican daily, free tier.",lang:"xx"}
+]},
+"862":{c:"Venezuela",n:"El Nacional",u:"https://www.elnacional.com",d:"Major Venezuelan daily, free online.",code:"VE",lang:"xx",alts:[
+  {n:"Efecto Cocuyo",u:"https://efectococuyo.com",d:"Independent Venezuelan outlet, free online.",lang:"xx"},{n:"Tal Cual",u:"https://talcualdigital.com",d:"Venezuelan daily, free online.",lang:"xx"}
+]},
+"858":{c:"Uruguay",n:"El País",u:"https://www.elpais.com.uy",d:"Uruguay's leading daily, free.",code:"UY",lang:"xx",alts:[
+  {n:"El Observador",u:"https://www.elobservador.com.uy",d:"Uruguayan daily, free tier.",lang:"xx"},{n:"Montevideo Portal",u:"https://www.montevideo.com.uy",d:"Uruguay's leading free news portal.",lang:"xx"}
+]},
+"100":{c:"Bulgaria",n:"Dnevnik",u:"https://www.dnevnik.bg",d:"Bulgarian daily, free articles.",code:"BG",lang:"xx",alts:[
+  {n:"Novinite",u:"https://www.novinite.com",d:"Bulgaria's English-language news agency, free online.",lang:"en"},{n:"BTA",u:"https://www.bta.bg/en",d:"Bulgaria's national news agency, free English edition.",lang:"en"}
+]},
+"191":{c:"Croatia",n:"Index.hr",u:"https://www.index.hr",d:"Croatia's most-read free news portal.",code:"HR",lang:"xx",alts:[
+  {n:"Total Croatia News",u:"https://total-croatia-news.com",d:"Croatian news in English, free online.",lang:"en"},{n:"Jutarnji list",u:"https://www.jutarnji.hr",d:"Major Croatian daily, free tier.",lang:"xx"}
+]},
+"688":{c:"Serbia",n:"B92",u:"https://www.b92.net",d:"Serbia's leading free news site.",code:"RS",lang:"xx",alts:[
+  {n:"N1 Serbia",u:"https://n1info.rs",d:"Regional broadcaster with free Serbian coverage.",lang:"xx"},{n:"Danas",u:"https://www.danas.rs",d:"Independent Serbian daily, free online.",lang:"xx"}
+]},
+"440":{c:"Lithuania",n:"Delfi",u:"https://www.delfi.lt",d:"Baltic region's top free news portal.",code:"LT",lang:"xx",alts:[
+  {n:"LRT English",u:"https://www.lrt.lt/en",d:"Lithuania's public broadcaster, free English edition.",lang:"en"},{n:"The Lithuania Tribune",u:"https://lithuaniatribune.com",d:"Lithuania news in English, free online.",lang:"en"}
+]},
+"233":{c:"Estonia",n:"ERR News",u:"https://news.err.ee",d:"Estonia's public broadcaster, free English news.",code:"EE",lang:"en",alts:[
+  {n:"Postimees",u:"https://news.postimees.ee",d:"Estonia's leading daily, free English edition.",lang:"en"},{n:"Delfi Estonia",u:"https://www.delfi.ee",d:"Estonia's top free news portal.",lang:"xx"}
+]},
+"428":{c:"Latvia",n:"LSM",u:"https://eng.lsm.lv",d:"Latvia's public-media free news in English.",code:"LV",lang:"en",alts:[
+  {n:"The Baltic Times",u:"https://www.baltictimes.com",d:"Baltic regional news in English, free online.",lang:"en"},{n:"Delfi Latvia",u:"https://www.delfi.lv",d:"Latvia's top free news portal.",lang:"xx"}
+]},
+"352":{c:"Iceland",n:"RÚV",u:"https://www.ruv.is",d:"Iceland's public broadcaster, free.",code:"IS",lang:"en",alts:[
+  {n:"Iceland Review",u:"https://www.icelandreview.com",d:"Icelandic news in English, free online.",lang:"en"},{n:"Morgunblaðið (mbl.is)",u:"https://www.mbl.is",d:"Iceland's leading daily, free tier.",lang:"xx"}
+]},
+"887":{c:"Yemen",n:"Al-Masdar",u:"https://www.almasdaronline.com",d:"Independent Yemeni news source, free.",code:"YE",lang:"en",alts:[
+  {n:"Yemen Online",u:"https://www.yemenonline.info",d:"Yemen news in English, free online.",lang:"en"},{n:"Al-Masirah",u:"https://english.almasirah.net.ye",d:"Yemeni broadcaster, free English edition.",lang:"en"}
+]},
+"414":{c:"Kuwait",n:"Kuwait Times",u:"https://www.kuwaittimes.com",d:"Kuwait's first English daily, free.",code:"KW",lang:"en",alts:[
+  {n:"Arab Times",u:"https://www.arabtimesonline.com",d:"Kuwait's English daily, free online.",lang:"en"},{n:"KUNA",u:"https://www.kuna.net.kw/Default.aspx?language=en",d:"Kuwait's national news agency, free English edition.",lang:"en"}
+]},
+"634":{c:"Qatar",n:"The Peninsula",u:"https://thepeninsulaqatar.com",d:"Qatar English daily, free.",code:"QA",lang:"en",alts:[
+  {n:"Gulf Times",u:"https://www.gulf-times.com",d:"Qatar's English daily, free online.",lang:"en"},{n:"Doha News",u:"https://dohanews.co",d:"Qatar news outlet in English, free online.",lang:"en"}
+]},
+"512":{c:"Oman",n:"Times of Oman",u:"https://timesofoman.com",d:"Oman's leading English daily, free.",code:"OM",lang:"en",alts:[
+  {n:"Muscat Daily",u:"https://www.muscatdaily.com",d:"Omani English daily, free online.",lang:"en"},{n:"Oman Observer",u:"https://www.omanobserver.om",d:"Oman's English daily, free online.",lang:"en"}
+]},
+"48":{c:"Bahrain",n:"Gulf Daily News",u:"https://www.gdnonline.com",d:"Bahrain's English daily, free.",code:"BH",lang:"en",alts:[
+  {n:"Bahrain News Agency",u:"https://www.bna.bh/en",d:"Bahrain's national news agency, free English edition.",lang:"en"},{n:"Daily Tribune",u:"https://www.newsofbahrain.com",d:"Bahraini English daily, free online.",lang:"en"}
+]},
+"400":{c:"Jordan",n:"The Jordan Times",u:"https://jordantimes.com",d:"Jordan's English daily, free.",code:"JO",lang:"en",alts:[
+  {n:"Roya News",u:"https://en.royanews.tv",d:"Jordanian broadcaster, free English edition.",lang:"en"},{n:"Petra News Agency",u:"https://petra.gov.jo/Include/Index.jsp?lang=en",d:"Jordan's national news agency, free English edition.",lang:"en"}
+]},
+"422":{c:"Lebanon",n:"L'Orient Today",u:"https://today.lorientlejour.com",d:"Lebanon's English news service, free articles.",code:"LB",lang:"en",alts:[
+  {n:"Naharnet",u:"https://www.naharnet.com",d:"Lebanese news in English, free online.",lang:"en"},{n:"The Daily Star (Lebanon)",u:"https://www.dailystar.com.lb",d:"Lebanon's English daily, free online.",lang:"en"}
+]},
 "398":{c:"Kazakhstan",n:"The Astana Times",u:"https://astanatimes.com",d:"Kazakhstan's English daily, free.",code:"KZ",lang:"en",alts:[
   {n:"Tengrinews",u:"https://en.tengrinews.kz",d:"Kazakhstan's most-visited news portal, free English edition.",lang:"en"},
   {n:"Kazinform",u:"https://en.inform.kz",d:"Kazakhstan's national news agency, free English edition.",lang:"en"},
   {n:"Vlast.kz",u:"https://vlast.kz",d:"Independent Kazakh outlet known for analysis, free online.",lang:"xx"}
 ]},
-"104":{c:"Myanmar",n:"The Irrawaddy",u:"https://www.irrawaddy.com",d:"Independent Myanmar news outlet, free.",code:"MM",lang:"en"},
-"116":{c:"Cambodia",n:"Khmer Times",u:"https://www.khmertimeskh.com",d:"Cambodia's English daily, free.",code:"KH",lang:"en"},
-"524":{c:"Nepal",n:"The Kathmandu Post",u:"https://kathmandupost.com",d:"Nepal's leading English daily, free.",code:"NP",lang:"en"},
-"108":{c:"Burundi",n:"IWACU",u:"https://www.iwacu-burundi.org",d:"Independent Burundian news, free.",code:"BI",lang:"en"},
+"104":{c:"Myanmar",n:"The Irrawaddy",u:"https://www.irrawaddy.com",d:"Independent Myanmar news outlet, free.",code:"MM",lang:"en",alts:[
+  {n:"Myanmar Now",u:"https://myanmar-now.org/en",d:"Independent Myanmar outlet, free English edition.",lang:"en"},{n:"Mizzima",u:"https://www.mizzima.com",d:"Myanmar news outlet, free English edition.",lang:"en"}
+]},
+"116":{c:"Cambodia",n:"Khmer Times",u:"https://www.khmertimeskh.com",d:"Cambodia's English daily, free.",code:"KH",lang:"en",alts:[
+  {n:"The Phnom Penh Post",u:"https://www.phnompenhpost.com",d:"Cambodia's English daily, free tier.",lang:"en"},{n:"VOD English",u:"https://vodenglish.news",d:"Independent Cambodian outlet, free English edition.",lang:"en"}
+]},
+"524":{c:"Nepal",n:"The Kathmandu Post",u:"https://kathmandupost.com",d:"Nepal's leading English daily, free.",code:"NP",lang:"en",alts:[
+  {n:"The Himalayan Times",u:"https://thehimalayantimes.com",d:"Nepali English daily, free online.",lang:"en"},{n:"Online Khabar",u:"https://english.onlinekhabar.com",d:"Nepal's leading free news portal, English edition.",lang:"en"}
+]},
+"108":{c:"Burundi",n:"IWACU",u:"https://www.iwacu-burundi.org",d:"Independent Burundian news, free.",code:"BI",lang:"en",alts:[
+  {n:"Yaga Burundi",u:"https://www.yaga-burundi.com",d:"Burundian free media outlet.",lang:"xx"},{n:"SOS Médias Burundi",u:"https://www.sosmediasburundi.org",d:"Independent Burundian news collective, free online.",lang:"xx"}
+]},
 "231":{c:"Ethiopia",n:"Addis Standard",u:"https://addisstandard.com",d:"Independent Ethiopian outlet, free.",code:"ET",lang:"en",alts:[
   {n:"The Reporter",u:"https://www.thereporterethiopia.com",d:"Ethiopia's leading English weekly, free online.",lang:"en"},
   {n:"Addis Fortune",u:"https://addisfortune.news",d:"Ethiopian business and general news, free online.",lang:"en"}
@@ -614,14 +882,30 @@ const PAPERS = {
   {n:"Daily News",u:"https://dailynews.co.tz",d:"Tanzania's national English daily, free online.",lang:"en"},
   {n:"The Guardian Tanzania",u:"https://www.ippmedia.com",d:"Tanzanian news network, free online.",lang:"en"}
 ]},
-"894":{c:"Zambia",n:"Lusaka Times",u:"https://www.lusakatimes.com",d:"Zambia's most-read free news site.",code:"ZM",lang:"en"},
-"716":{c:"Zimbabwe",n:"The Herald",u:"https://www.herald.co.zw",d:"Zimbabwe's national daily, free.",code:"ZW",lang:"en"},
-"24":{c:"Angola",n:"Jornal de Angola",u:"https://www.jornaldeangola.ao",d:"Angola's national daily, free.",code:"AO",lang:"xx"},
-"180":{c:"DR Congo",n:"Actualité.cd",u:"https://actualite.cd",d:"Leading Congolese free news site.",code:"CD",lang:"en"},
-"384":{c:"Côte d'Ivoire",n:"Abidjan.net",u:"https://news.abidjan.net",d:"Ivory Coast's top free news portal.",code:"CI",lang:"en"},
-"686":{c:"Senegal",n:"Seneweb",u:"https://www.seneweb.com",d:"Senegal's most-visited free news site.",code:"SN",lang:"xx"},
-"788":{c:"Tunisia",n:"Tunisie Numérique",u:"https://www.tunisienumerique.com",d:"Tunisia's leading free news portal.",code:"TN",lang:"xx"},
-"12":{c:"Algeria",n:"El Watan",u:"https://elwatan-dz.com",d:"Algeria's respected French-language daily, free.",code:"DZ",lang:"xx"}
+"894":{c:"Zambia",n:"Lusaka Times",u:"https://www.lusakatimes.com",d:"Zambia's most-read free news site.",code:"ZM",lang:"en",alts:[
+  {n:"Zambia Daily Mail",u:"http://www.daily-mail.co.zm",d:"Zambia's national daily, free online.",lang:"en"},{n:"News Diggers",u:"https://diggers.news",d:"Independent Zambian outlet, free online.",lang:"en"}
+]},
+"716":{c:"Zimbabwe",n:"The Herald",u:"https://www.herald.co.zw",d:"Zimbabwe's national daily, free.",code:"ZW",lang:"en",alts:[
+  {n:"NewsDay Zimbabwe",u:"https://www.newsday.co.zw",d:"Zimbabwe independent daily, free online.",lang:"en"},{n:"ZimLive",u:"https://www.zimlive.com",d:"Zimbabwe news outlet, free online.",lang:"en"}
+]},
+"24":{c:"Angola",n:"Jornal de Angola",u:"https://www.jornaldeangola.ao",d:"Angola's national daily, free.",code:"AO",lang:"xx",alts:[
+  {n:"Angola24Horas",u:"https://www.angola24horas.com",d:"Angolan free news portal.",lang:"xx"},{n:"Novo Jornal",u:"https://novojornal.co.ao",d:"Independent Angolan daily, free tier.",lang:"xx"}
+]},
+"180":{c:"DR Congo",n:"Actualité.cd",u:"https://actualite.cd",d:"Leading Congolese free news site.",code:"CD",lang:"en",alts:[
+  {n:"Radio Okapi",u:"https://www.radiookapi.net",d:"DR Congo's leading free radio news outlet.",lang:"xx"},{n:"7sur7.cd",u:"https://7sur7.cd",d:"Congolese free news portal.",lang:"xx"}
+]},
+"384":{c:"Côte d'Ivoire",n:"Abidjan.net",u:"https://news.abidjan.net",d:"Ivory Coast's top free news portal.",code:"CI",lang:"en",alts:[
+  {n:"Fraternité Matin",u:"https://www.fratmat.info",d:"Ivory Coast's national daily, free online.",lang:"xx"},{n:"Koaci",u:"https://www.koaci.com",d:"West African free news portal covering Côte d'Ivoire.",lang:"xx"}
+]},
+"686":{c:"Senegal",n:"Seneweb",u:"https://www.seneweb.com",d:"Senegal's most-visited free news site.",code:"SN",lang:"xx",alts:[
+  {n:"Dakaractu",u:"https://www.dakaractu.com",d:"Senegalese free news portal.",lang:"xx"},{n:"APS",u:"https://aps.sn",d:"Senegal's national news agency, free online.",lang:"xx"}
+]},
+"788":{c:"Tunisia",n:"Tunisie Numérique",u:"https://www.tunisienumerique.com",d:"Tunisia's leading free news portal.",code:"TN",lang:"xx",alts:[
+  {n:"Tunis Afrique Presse",u:"https://www.tap.info.tn/en",d:"Tunisia's national news agency, free English edition.",lang:"en"},{n:"Webdo",u:"https://www.webdo.tn",d:"Tunisian free news portal.",lang:"xx"}
+]},
+"12":{c:"Algeria",n:"El Watan",u:"https://elwatan-dz.com",d:"Algeria's respected French-language daily, free.",code:"DZ",lang:"xx",alts:[
+  {n:"Algérie Presse Service",u:"https://www.aps.dz/en",d:"Algeria's national news agency, free English edition.",lang:"en"},{n:"TSA Algérie",u:"https://www.tsa-algerie.com",d:"Leading independent Algerian news site, free online.",lang:"xx"}
+]}
 };
 
 // Some map territories carry no ISO numeric id in the topology
