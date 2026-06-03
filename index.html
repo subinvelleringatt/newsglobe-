@@ -102,16 +102,53 @@
   .country.active{fill:var(--accent)}
   .graticule{fill:none;stroke:#2c2a26;stroke-width:.4px}
   .sphere{fill:#0c0b0a;stroke:#34302a;stroke-width:1px}
+  /* day/night sunlight overlay */
+  .night{fill:#05060f;fill-opacity:.46;stroke:#1d2742;stroke-width:.5px;stroke-opacity:.7}
+  .sun-glow{fill:#ffd86b;fill-opacity:.22}
+  .sun-dot{fill:#ffe9a8;stroke:#f0bd6a;stroke-width:1.2px}
 
   .hint{
-    position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+    position:fixed;bottom:58px;left:50%;transform:translateX(-50%);
     z-index:8;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
     color:var(--muted);text-align:center;
     animation:pulse 3s ease-in-out infinite;
   }
   @keyframes pulse{0%,100%{opacity:.4}50%{opacity:.9}}
 
-  .zoombar{position:fixed;right:24px;bottom:24px;z-index:8;display:flex;flex-direction:column;gap:6px}  .zoombar button{
+  /* live headline ticker (BBC-style scroll, pinned to bottom edge) */
+  .ticker{
+    position:fixed;left:0;right:0;bottom:0;z-index:13;height:36px;
+    display:flex;align-items:stretch;
+    background:rgba(10,9,8,.94);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    font-family:"Spline Sans Mono",monospace;
+  }
+  .tk-tag{
+    flex:0 0 auto;display:flex;align-items:center;gap:7px;
+    background:var(--accent);color:#fff;font-size:11px;font-weight:500;
+    letter-spacing:.16em;text-transform:uppercase;padding:0 14px;
+    white-space:nowrap;
+  }
+  .tk-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;
+    animation:tkblink 1.6s steps(1,end) infinite}
+  @keyframes tkblink{0%,50%{opacity:1}51%,100%{opacity:.25}}
+  .tk-viewport{flex:1 1 auto;overflow:hidden;position:relative;display:flex;align-items:center}
+  .tk-track{
+    display:inline-flex;align-items:center;white-space:nowrap;
+    will-change:transform;animation:tkscroll 90s linear infinite;
+  }
+  .ticker:hover .tk-track{animation-play-state:paused}
+  @keyframes tkscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .tk-item{
+    display:inline-flex;align-items:center;color:var(--paper);
+    font-size:12.5px;text-decoration:none;padding:0 4px;
+  }
+  .tk-item:hover{color:var(--land-hi)}
+  .tk-src{color:var(--land-hi);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-right:8px}
+  .tk-sep{color:#5a5446;padding:0 18px;user-select:none}
+  .tk-loading{color:var(--muted);font-size:12px;padding-left:16px;letter-spacing:.08em}
+
+  .zoombar{position:fixed;right:24px;bottom:52px;z-index:8;display:flex;flex-direction:column;gap:6px}  .zoombar button{
     width:38px;height:38px;border:1px solid var(--line);
     background:rgba(0,0,0,.4);color:var(--paper);
     font-family:"Fraunces",serif;font-size:20px;cursor:pointer;
@@ -151,8 +188,13 @@
   .p-clock{display:inline-block;margin-left:6px;padding:2px 8px;border:1px solid #d8cfba;border-radius:3px;color:var(--ink);background:#faf6ec;font-variant-numeric:tabular-nums;white-space:nowrap}
   .p-body{padding:28px 34px;overflow-y:auto;flex:1}
   .paper-card{display:block;text-decoration:none;color:inherit;border:1px solid #d8cfba;padding:22px;background:#faf6ec;transition:.18s;position:relative;overflow:hidden}
+  .paper-card + .paper-card{margin-top:14px}
   .paper-card:hover{border-color:var(--ink);transform:translateY(-2px)}
   .paper-card::before{content:"";position:absolute;top:0;left:0;width:5px;height:100%;background:var(--accent)}
+  .pc-hit{display:block;text-decoration:none;color:inherit}
+  .p-count{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .trans-mini{margin-top:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:8px 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:.18s}
+  .trans-mini:hover{background:var(--accent);border-color:var(--accent)}
   .pc-label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
   .pc-name{font-family:"Fraunces",serif;font-weight:900;font-size:26px;margin:6px 0 4px;line-height:1.05}
   .pc-desc{font-size:13px;line-height:1.55;color:#4a463d;margin-top:10px}
@@ -218,6 +260,10 @@ const GDELT_GEO = {"afghanistan":"4","albania":"8","algeria":"12","angola":"24",
 </script>
 
 <div id="tip"></div>
+<div id="ticker" class="ticker" aria-label="Live world headlines">
+  <span class="tk-tag">● Live</span>
+  <div class="tk-viewport"><div class="tk-track" id="tk-track"><span class="tk-loading">Loading the world's headlines…</span></div></div>
+</div>
 <div class="hint">Drag to pan · scroll to zoom · click a country</div>
 <div class="zoombar">
   <button id="zin">+</button>
@@ -291,7 +337,11 @@ const PAPERS = {
 "_somaliland":{c:"Somaliland",n:"Somaliland Chronicle",u:"https://somalilandchronicle.com",d:"Independent Somaliland outlet in English with in-depth news and analysis.",code:"SL",lang:"en"},
 "8":{c:"Albania",n:"Top Channel",u:"https://top-channel.tv",d:"Albania's leading free news broadcaster online.",code:"AL",lang:"xx"},
 "51":{c:"Armenia",n:"Armenpress",u:"https://armenpress.am/eng",d:"Armenia's national news agency, free English edition.",code:"AM",lang:"en"},
-"31":{c:"Azerbaijan",n:"Trend News Agency",u:"https://en.trend.az",d:"Azerbaijan's leading free news agency, English edition.",code:"AZ",lang:"xx"},
+"31":{c:"Azerbaijan",n:"Trend News Agency",u:"https://en.trend.az",d:"Azerbaijan's leading free news agency, English edition.",code:"AZ",lang:"xx",alts:[
+  {n:"APA",u:"https://apa.az/en",d:"Major Azerbaijani news agency, free English edition.",lang:"en"},
+  {n:"AzerNews",u:"https://www.azernews.az",d:"English-language Azerbaijani daily, free online.",lang:"en"},
+  {n:"Azertac",u:"https://azertag.az/en",d:"Azerbaijan's state news agency, free English edition.",lang:"en"}
+]},
 "44":{c:"Bahamas",n:"The Tribune",u:"https://www.tribune242.com",d:"The Bahamas' leading daily, free online.",code:"BS",lang:"en"},
 "112":{c:"Belarus",n:"Nasha Niva",u:"https://nashaniva.com",d:"Independent Belarusian outlet, free.",code:"BY",lang:"xx"},
 "84":{c:"Belize",n:"Amandala",u:"https://amandala.com.bz",d:"Belize's most widely read newspaper, free online.",code:"BZ",lang:"xx"},
@@ -327,7 +377,10 @@ const PAPERS = {
 "332":{c:"Haiti",n:"Le Nouvelliste",u:"https://lenouvelliste.com",d:"Haiti's oldest daily, free online.",code:"HT",lang:"xx"},
 "340":{c:"Honduras",n:"La Prensa",u:"https://www.laprensa.hn",d:"Honduras's leading daily, free.",code:"HN",lang:"xx"},
 "388":{c:"Jamaica",n:"The Gleaner",u:"https://jamaica-gleaner.com",d:"Jamaica's oldest newspaper, free online.",code:"JM",lang:"en"},
-"417":{c:"Kyrgyzstan",n:"24.kg",u:"https://24.kg/english",d:"Kyrgyzstan's leading news agency, free English edition.",code:"KG",lang:"en"},
+"417":{c:"Kyrgyzstan",n:"24.kg",u:"https://24.kg/english",d:"Kyrgyzstan's leading news agency, free English edition.",code:"KG",lang:"en",alts:[
+  {n:"AKIpress",u:"https://akipress.com",d:"Major Kyrgyz news agency, free English edition.",lang:"en"},
+  {n:"Kabar",u:"http://en.kabar.kg",d:"Kyrgyzstan's national news agency, free English edition.",lang:"en"}
+]},
 "418":{c:"Laos",n:"Vientiane Times",u:"https://www.vientianetimes.org.la",d:"Laos's English-language daily, free.",code:"LA",lang:"en"},
 "426":{c:"Lesotho",n:"Lesotho Times",u:"https://lestimes.com",d:"Lesotho's leading independent weekly, free.",code:"LS",lang:"en"},
 "430":{c:"Liberia",n:"FrontPageAfrica",u:"https://frontpageafricaonline.com",d:"Liberia's leading independent outlet, free.",code:"LR",lang:"en"},
@@ -361,26 +414,69 @@ const PAPERS = {
 "740":{c:"Suriname",n:"de Ware Tijd",u:"https://www.dwtonline.com",d:"Suriname's leading daily, free online.",code:"SR",lang:"xx"},
 "760":{c:"Syria",n:"Enab Baladi",u:"https://english.enabbaladi.net",d:"Independent Syrian outlet, free English edition.",code:"SY",lang:"xx"},
 "158":{c:"Taiwan",n:"Taipei Times",u:"https://www.taipeitimes.com",d:"Taiwan's English-language daily, free.",code:"TW",lang:"en"},
-"762":{c:"Tajikistan",n:"Asia-Plus",u:"https://asiaplustj.info/en",d:"Tajikistan's leading free news agency, English edition.",code:"TJ",lang:"en"},
+"762":{c:"Tajikistan",n:"Asia-Plus",u:"https://asiaplustj.info/en",d:"Tajikistan's leading free news agency, English edition.",code:"TJ",lang:"en",alts:[
+  {n:"Avesta",u:"https://avesta.tj",d:"Tajik news agency with broad coverage, free online.",lang:"xx"},
+  {n:"Khovar",u:"https://khovar.tj/eng",d:"Tajikistan's national news agency, free English edition.",lang:"en"}
+]},
 "626":{c:"Timor-Leste",n:"Tatoli",u:"https://en.tatoli.tl",d:"Timor-Leste's national news agency, free English edition.",code:"TL",lang:"en"},
 "768":{c:"Togo",n:"Togo First",u:"https://www.togofirst.com",d:"Togo's leading free business news outlet.",code:"TG",lang:"en"},
 "780":{c:"Trinidad and Tobago",n:"Trinidad Guardian",u:"https://www.guardian.co.tt",d:"Trinidad and Tobago's leading daily, free.",code:"TT",lang:"en"},
-"795":{c:"Turkmenistan",n:"Turkmenistan.ru",u:"https://www.turkmenistan.ru",d:"Turkmenistan news outlet, free online.",code:"TM",lang:"xx"},
-"860":{c:"Uzbekistan",n:"Gazeta.uz",u:"https://www.gazeta.uz/en",d:"Uzbekistan's leading free news portal, English edition.",code:"UZ",lang:"en"},
+"795":{c:"Turkmenistan",n:"Turkmenistan.ru",u:"https://www.turkmenistan.ru",d:"Turkmenistan news outlet, free online.",code:"TM",lang:"xx",alts:[
+  {n:"Turkmenportal",u:"https://turkmenportal.com/en",d:"Turkmenistan news and information portal, free English edition.",lang:"en"},
+  {n:"Chronicles of Turkmenistan",u:"https://en.hronikatm.com",d:"Independent outlet covering Turkmenistan, free English edition.",lang:"en"}
+]},
+"860":{c:"Uzbekistan",n:"Gazeta.uz",u:"https://www.gazeta.uz/en",d:"Uzbekistan's leading free news portal, English edition.",code:"UZ",lang:"en",alts:[
+  {n:"UzDaily",u:"https://www.uzdaily.uz/en",d:"Uzbekistan business and general news, free English edition.",lang:"en"},
+  {n:"Kun.uz",u:"https://kun.uz/en",d:"Popular Uzbek news outlet, free English edition.",lang:"en"},
+  {n:"UzA",u:"https://uza.uz/en",d:"Uzbekistan's national news agency, free English edition.",lang:"en"}
+]},
 "548":{c:"Vanuatu",n:"Vanuatu Daily Post",u:"https://www.dailypost.vu",d:"Vanuatu's leading daily, free online.",code:"VU",lang:"en"},
 "748":{c:"Eswatini",n:"Times of Eswatini",u:"https://www.times.co.sz",d:"Eswatini's leading daily, free online.",code:"SZ",lang:"en"},
 "90":{c:"Solomon Islands",n:"Solomon Star",u:"https://www.solomonstarnews.com",d:"Solomon Islands' leading daily, free online.",code:"SB",lang:"en"},
 "540":{c:"New Caledonia",n:"Les Nouvelles Calédoniennes",u:"https://www.lnc.nc",d:"New Caledonia's leading daily, free tier.",code:"NC",lang:"en"},
-"840":{c:"United States",n:"USA Today",u:"https://www.usatoday.com",d:"Broad, accessible national daily with free web coverage of US and world news.",code:"US",lang:"en"},
-"826":{c:"United Kingdom",n:"The Guardian",u:"https://www.theguardian.com",d:"Free-to-read British daily known for global reporting and a strong open-access model.",code:"GB",lang:"en"},
-"356":{c:"India",n:"The Times of India",u:"https://timesofindia.indiatimes.com",d:"World's largest-circulation English daily; fully free online.",code:"IN",lang:"en"},
-"124":{c:"Canada",n:"CBC News",u:"https://www.cbc.ca/news",d:"Canada's public broadcaster — free national and regional news.",code:"CA",lang:"en"},
-"36":{c:"Australia",n:"ABC News",u:"https://www.abc.net.au/news",d:"Free public-broadcaster news service, Australia's most-visited news site.",code:"AU",lang:"en"},
+"840":{c:"United States",n:"USA Today",u:"https://www.usatoday.com",d:"Broad, accessible national daily with free web coverage of US and world news.",code:"US",lang:"en",alts:[
+  {n:"NPR",u:"https://www.npr.org",d:"Public radio network with free, ad-light national and world coverage.",lang:"en"},
+  {n:"The Associated Press",u:"https://apnews.com",d:"Wire service known for straight, free breaking-news reporting.",lang:"en"},
+  {n:"PBS NewsHour",u:"https://www.pbs.org/newshour",d:"Public broadcaster's free in-depth news and analysis.",lang:"en"}
+]},
+"826":{c:"United Kingdom",n:"The Guardian",u:"https://www.theguardian.com",d:"Free-to-read British daily known for global reporting and a strong open-access model.",code:"GB",lang:"en",alts:[
+  {n:"BBC News",u:"https://www.bbc.com/news",d:"The UK's public broadcaster — free, comprehensive national and world news.",lang:"en"},
+  {n:"The Independent",u:"https://www.independent.co.uk",d:"Free-to-read UK daily with broad news and comment.",lang:"en"},
+  {n:"Sky News",u:"https://news.sky.com",d:"24-hour UK broadcaster with free online coverage.",lang:"en"}
+]},
+"356":{c:"India",n:"The Times of India",u:"https://timesofindia.indiatimes.com",d:"World's largest-circulation English daily; fully free online.",code:"IN",lang:"en",alts:[
+  {n:"The Hindu",u:"https://www.thehindu.com",d:"Respected national daily known for depth and editorial rigour.",lang:"en"},
+  {n:"NDTV",u:"https://www.ndtv.com",d:"Major broadcaster with free, fast national coverage.",lang:"en"},
+  {n:"The Indian Express",u:"https://indianexpress.com",d:"National daily with strong investigative journalism, free online.",lang:"en"},
+  {n:"Mathrubhumi (Malayalam)",u:"https://www.mathrubhumi.com",d:"Leading Kerala Malayalam-language daily, free online.",lang:"xx"}
+]},
+"124":{c:"Canada",n:"CBC News",u:"https://www.cbc.ca/news",d:"Canada's public broadcaster — free national and regional news.",code:"CA",lang:"en",alts:[
+  {n:"The Globe and Mail",u:"https://www.theglobeandmail.com",d:"Canada's national newspaper of record; some free articles.",lang:"en"},
+  {n:"Toronto Star",u:"https://www.thestar.com",d:"Canada's largest-circulation daily, free tier.",lang:"en"}
+]},
+"36":{c:"Australia",n:"ABC News",u:"https://www.abc.net.au/news",d:"Free public-broadcaster news service, Australia's most-visited news site.",code:"AU",lang:"en",alts:[
+  {n:"The Sydney Morning Herald",u:"https://www.smh.com.au",d:"Major metropolitan daily, free tier.",lang:"en"},
+  {n:"The Guardian Australia",u:"https://www.theguardian.com/au",d:"Free-to-read Australian edition of The Guardian.",lang:"en"}
+]},
 "554":{c:"New Zealand",n:"The New Zealand Herald",u:"https://www.nzherald.co.nz",d:"NZ's largest daily with extensive free coverage.",code:"NZ",lang:"en"},
-"250":{c:"France",n:"Le Monde",u:"https://www.lemonde.fr",d:"France's paper of record; key sections free to read.",code:"FR",lang:"xx"},
-"276":{c:"Germany",n:"Der Spiegel",u:"https://www.spiegel.de",d:"Leading German news outlet with broad free online coverage.",code:"DE",lang:"xx"},
-"724":{c:"Spain",n:"El País",u:"https://elpais.com",d:"Spain's largest daily, with free articles and a global edition.",code:"ES",lang:"xx"},
-"380":{c:"Italy",n:"la Repubblica",u:"https://www.repubblica.it",d:"Major Italian daily with extensive free reporting.",code:"IT",lang:"xx"},
+"250":{c:"France",n:"Le Monde",u:"https://www.lemonde.fr",d:"France's paper of record; key sections free to read.",code:"FR",lang:"xx",alts:[
+  {n:"France 24",u:"https://www.france24.com/en",d:"Public broadcaster with a free English edition.",lang:"en"},
+  {n:"Le Figaro",u:"https://www.lefigaro.fr",d:"Major French daily, free tier.",lang:"xx"},
+  {n:"Libération",u:"https://www.liberation.fr",d:"Left-leaning French daily, free articles.",lang:"xx"}
+]},
+"276":{c:"Germany",n:"Der Spiegel",u:"https://www.spiegel.de",d:"Leading German news outlet with broad free online coverage.",code:"DE",lang:"xx",alts:[
+  {n:"Deutsche Welle",u:"https://www.dw.com/en",d:"Germany's international broadcaster, free English edition.",lang:"en"},
+  {n:"Süddeutsche Zeitung",u:"https://www.sueddeutsche.de",d:"Major German national daily, free tier.",lang:"xx"},
+  {n:"tagesschau (ARD)",u:"https://www.tagesschau.de",d:"Germany's flagship public-broadcast news, free online.",lang:"xx"}
+]},
+"724":{c:"Spain",n:"El País",u:"https://elpais.com",d:"Spain's largest daily, with free articles and a global edition.",code:"ES",lang:"xx",alts:[
+  {n:"El Mundo",u:"https://www.elmundo.es",d:"Major Spanish national daily, free tier.",lang:"xx"},
+  {n:"RTVE",u:"https://www.rtve.es/noticias",d:"Spain's public broadcaster, free online.",lang:"xx"}
+]},
+"380":{c:"Italy",n:"la Repubblica",u:"https://www.repubblica.it",d:"Major Italian daily with extensive free reporting.",code:"IT",lang:"xx",alts:[
+  {n:"Corriere della Sera",u:"https://www.corriere.it",d:"Italy's leading daily, free tier.",lang:"xx"},
+  {n:"ANSA",u:"https://www.ansa.it/english",d:"Italy's main news agency, free English edition.",lang:"en"}
+]},
 "528":{c:"Netherlands",n:"NOS",u:"https://nos.nl",d:"Dutch public broadcaster — free, fast national news.",code:"NL",lang:"xx"},
 "56":{c:"Belgium",n:"VRT NWS",u:"https://www.vrt.be/vrtnws",d:"Flemish public-service free news.",code:"BE",lang:"xx"},
 "752":{c:"Sweden",n:"Aftonbladet",u:"https://www.aftonbladet.se",d:"Scandinavia's largest news site, free tier widely read.",code:"SE",lang:"xx"},
@@ -396,11 +492,19 @@ const PAPERS = {
 "203":{c:"Czechia",n:"iDNES.cz",u:"https://www.idnes.cz",d:"Czechia's top free news portal.",code:"CZ",lang:"xx"},
 "348":{c:"Hungary",n:"Index.hu",u:"https://index.hu",d:"Major Hungarian free news site.",code:"HU",lang:"xx"},
 "642":{c:"Romania",n:"Digi24",u:"https://www.digi24.ro",d:"Leading Romanian free news outlet.",code:"RO",lang:"xx"},
-"643":{c:"Russia",n:"Meduza",u:"https://meduza.io",d:"Independent Russian-language outlet, free to read.",code:"RU",lang:"xx"},
+"643":{c:"Russia",n:"Meduza",u:"https://meduza.io",d:"Independent Russian-language outlet, free to read.",code:"RU",lang:"xx",alts:[
+  {n:"The Moscow Times",u:"https://www.themoscowtimes.com",d:"Independent English-language outlet covering Russia, free online.",lang:"en"}
+]},
 "804":{c:"Ukraine",n:"Ukrainska Pravda",u:"https://www.pravda.com.ua",d:"Ukraine's leading independent daily, free online.",code:"UA",lang:"xx"},
 "792":{c:"Turkey",n:"Hürriyet Daily News",u:"https://www.hurriyetdailynews.com",d:"Turkey's English-language daily, free.",code:"TR",lang:"xx"},
-"784":{c:"United Arab Emirates",n:"Khaleej Times",u:"https://www.khaleejtimes.com",d:"One of the UAE's oldest English dailies; free online.",code:"AE",lang:"en"},
-"682":{c:"Saudi Arabia",n:"Arab News",u:"https://www.arabnews.com",d:"Saudi Arabia's leading English daily, free.",code:"SA",lang:"en"},
+"784":{c:"United Arab Emirates",n:"Khaleej Times",u:"https://www.khaleejtimes.com",d:"One of the UAE's oldest English dailies; free online.",code:"AE",lang:"en",alts:[
+  {n:"Gulf News",u:"https://gulfnews.com",d:"Major UAE English daily with broad regional coverage, free online.",lang:"en"},
+  {n:"The National",u:"https://www.thenationalnews.com",d:"Abu Dhabi-based English daily known for regional and global reporting.",lang:"en"}
+]},
+"682":{c:"Saudi Arabia",n:"Arab News",u:"https://www.arabnews.com",d:"Saudi Arabia's leading English daily, free.",code:"SA",lang:"en",alts:[
+  {n:"Al Arabiya English",u:"https://english.alarabiya.net",d:"Pan-Arab broadcaster's free English edition.",lang:"en"},
+  {n:"Saudi Gazette",u:"https://saudigazette.com.sa",d:"English-language Saudi daily, free online.",lang:"en"}
+]},
 "376":{c:"Israel",n:"The Times of Israel",u:"https://www.timesofisrael.com",d:"Free English-language Israeli news outlet.",code:"IL",lang:"en"},
 "818":{c:"Egypt",n:"Ahram Online",u:"https://english.ahram.org.eg",d:"English edition of Egypt's flagship daily, free.",code:"EG",lang:"en"},
 "710":{c:"South Africa",n:"News24",u:"https://www.news24.com",d:"South Africa's most-read news site, free tier.",code:"ZA",lang:"en"},
@@ -408,22 +512,37 @@ const PAPERS = {
 "404":{c:"Kenya",n:"Daily Nation",u:"https://nation.africa",d:"East Africa's leading daily, free articles.",code:"KE",lang:"en"},
 "288":{c:"Ghana",n:"GhanaWeb",u:"https://www.ghanaweb.com",d:"Ghana's top free news portal.",code:"GH",lang:"en"},
 "504":{c:"Morocco",n:"Hespress",u:"https://www.hespress.com",d:"Morocco's most-visited free news site.",code:"MA",lang:"xx"},
-"156":{c:"China",n:"China Daily",u:"https://www.chinadaily.com.cn",d:"China's English-language daily, free online.",code:"CN",lang:"en"},
-"392":{c:"Japan",n:"The Japan Times",u:"https://www.japantimes.co.jp",d:"Japan's oldest English daily; limited free access.",code:"JP",lang:"en"},
+"156":{c:"China",n:"China Daily",u:"https://www.chinadaily.com.cn",d:"China's English-language daily, free online.",code:"CN",lang:"en",alts:[
+  {n:"Global Times",u:"https://www.globaltimes.cn",d:"State-run English-language outlet, free online.",lang:"en"},
+  {n:"South China Morning Post",u:"https://www.scmp.com",d:"Hong Kong-based English daily with broad China coverage, free tier.",lang:"en"}
+]},
+"392":{c:"Japan",n:"The Japan Times",u:"https://www.japantimes.co.jp",d:"Japan's oldest English daily; limited free access.",code:"JP",lang:"en",alts:[
+  {n:"NHK World-Japan",u:"https://www3.nhk.or.jp/nhkworld/en/news",d:"Public broadcaster's free English news service.",lang:"en"},
+  {n:"The Asahi Shimbun",u:"https://www.asahi.com/ajw",d:"Major Japanese daily, free English edition.",lang:"en"}
+]},
 "410":{c:"South Korea",n:"The Korea Herald",u:"https://www.koreaherald.com",d:"Korea's leading English daily, free.",code:"KR",lang:"en"},
 "764":{c:"Thailand",n:"Bangkok Post",u:"https://www.bangkokpost.com",d:"Thailand's leading English daily, free articles.",code:"TH",lang:"en"},
 "704":{c:"Vietnam",n:"VnExpress",u:"https://e.vnexpress.net",d:"Vietnam's most-read news site, English edition free.",code:"VN",lang:"en"},
 "608":{c:"Philippines",n:"Philippine Daily Inquirer",u:"https://www.inquirer.net",d:"The Philippines' leading daily, free online.",code:"PH",lang:"en"},
 "360":{c:"Indonesia",n:"The Jakarta Post",u:"https://www.thejakartapost.com",d:"Indonesia's English daily, free tier.",code:"ID",lang:"en"},
 "458":{c:"Malaysia",n:"The Star",u:"https://www.thestar.com.my",d:"Malaysia's leading English daily, free.",code:"MY",lang:"en"},
-"702":{c:"Singapore",n:"The Straits Times",u:"https://www.straitstimes.com",d:"Singapore's flagship daily; some free articles.",code:"SG",lang:"en"},
-"586":{c:"Pakistan",n:"Dawn",u:"https://www.dawn.com",d:"Pakistan's oldest English daily, free online.",code:"PK",lang:"en"},
+"702":{c:"Singapore",n:"The Straits Times",u:"https://www.straitstimes.com",d:"Singapore's flagship daily; some free articles.",code:"SG",lang:"en",alts:[
+  {n:"CNA (Channel NewsAsia)",u:"https://www.channelnewsasia.com",d:"Asia-focused broadcaster with free online news.",lang:"en"},
+  {n:"TODAY",u:"https://www.todayonline.com",d:"Free Singapore news outlet.",lang:"en"}
+]},
+"586":{c:"Pakistan",n:"Dawn",u:"https://www.dawn.com",d:"Pakistan's oldest English daily, free online.",code:"PK",lang:"en",alts:[
+  {n:"The Express Tribune",u:"https://tribune.com.pk",d:"English daily partnered with international media, free online.",lang:"en"},
+  {n:"Geo News",u:"https://www.geo.tv",d:"Major broadcaster with free English and Urdu coverage.",lang:"en"}
+]},
 "50":{c:"Bangladesh",n:"The Daily Star",u:"https://www.thedailystar.net",d:"Bangladesh's leading English daily, free.",code:"BD",lang:"en"},
 "144":{c:"Sri Lanka",n:"Daily Mirror",u:"https://www.dailymirror.lk",d:"Sri Lanka's leading English daily, free.",code:"LK",lang:"en"},
 "4":{c:"Afghanistan",n:"TOLOnews",u:"https://tolonews.com",d:"Afghanistan's leading free news network.",code:"AF",lang:"en"},
 "364":{c:"Iran",n:"Tehran Times",u:"https://www.tehrantimes.com",d:"Iran's English-language daily, free.",code:"IR",lang:"en"},
 "368":{c:"Iraq",n:"Rudaw",u:"https://www.rudaw.net/english",d:"Widely-read free outlet covering Iraq and the region.",code:"IQ",lang:"en"},
-"76":{c:"Brazil",n:"Folha de S.Paulo",u:"https://www.folha.uol.com.br",d:"Brazil's largest daily; some free articles.",code:"BR",lang:"xx"},
+"76":{c:"Brazil",n:"Folha de S.Paulo",u:"https://www.folha.uol.com.br",d:"Brazil's largest daily; some free articles.",code:"BR",lang:"xx",alts:[
+  {n:"G1 (Globo)",u:"https://g1.globo.com",d:"Brazil's most-visited free news portal.",lang:"xx"},
+  {n:"O Globo",u:"https://oglobo.globo.com",d:"Major Rio-based daily, free tier.",lang:"xx"}
+]},
 "32":{c:"Argentina",n:"Clarín",u:"https://www.clarin.com",d:"Argentina's largest daily, free tier.",code:"AR",lang:"xx"},
 "152":{c:"Chile",n:"Emol",u:"https://www.emol.com",d:"Chile's leading free news portal.",code:"CL",lang:"xx"},
 "170":{c:"Colombia",n:"El Tiempo",u:"https://www.eltiempo.com",d:"Colombia's largest daily, free articles.",code:"CO",lang:"xx"},
@@ -445,7 +564,11 @@ const PAPERS = {
 "48":{c:"Bahrain",n:"Gulf Daily News",u:"https://www.gdnonline.com",d:"Bahrain's English daily, free.",code:"BH",lang:"en"},
 "400":{c:"Jordan",n:"The Jordan Times",u:"https://jordantimes.com",d:"Jordan's English daily, free.",code:"JO",lang:"en"},
 "422":{c:"Lebanon",n:"L'Orient Today",u:"https://today.lorientlejour.com",d:"Lebanon's English news service, free articles.",code:"LB",lang:"en"},
-"398":{c:"Kazakhstan",n:"The Astana Times",u:"https://astanatimes.com",d:"Kazakhstan's English daily, free.",code:"KZ",lang:"en"},
+"398":{c:"Kazakhstan",n:"The Astana Times",u:"https://astanatimes.com",d:"Kazakhstan's English daily, free.",code:"KZ",lang:"en",alts:[
+  {n:"Tengrinews",u:"https://en.tengrinews.kz",d:"Kazakhstan's most-visited news portal, free English edition.",lang:"en"},
+  {n:"Kazinform",u:"https://en.inform.kz",d:"Kazakhstan's national news agency, free English edition.",lang:"en"},
+  {n:"Vlast.kz",u:"https://vlast.kz",d:"Independent Kazakh outlet known for analysis, free online.",lang:"xx"}
+]},
 "104":{c:"Myanmar",n:"The Irrawaddy",u:"https://www.irrawaddy.com",d:"Independent Myanmar news outlet, free.",code:"MM",lang:"en"},
 "116":{c:"Cambodia",n:"Khmer Times",u:"https://www.khmertimeskh.com",d:"Cambodia's English daily, free.",code:"KH",lang:"en"},
 "524":{c:"Nepal",n:"The Kathmandu Post",u:"https://kathmandupost.com",d:"Nepal's leading English daily, free.",code:"NP",lang:"en"},
@@ -487,6 +610,55 @@ const path = d3.geoPath(projection);
 g.append("path").datum({type:"Sphere"}).attr("class","sphere").attr("d",path);
 g.append("path").datum(d3.geoGraticule10()).attr("class","graticule").attr("d",path);
 
+// ---- Day/night sunlight overlay -------------------------------------------
+// Computes the sub-solar point (where the sun is directly overhead) for the
+// current UTC moment, shades the night hemisphere, and marks the sun. This
+// layer sits above the sphere/graticule but is added before the country paths
+// so countries stay clickable; it ignores pointer events regardless.
+const nightPath = g.append("path").attr("class","night").attr("pointer-events","none");
+const sunGlow   = g.append("circle").attr("class","sun-glow").attr("pointer-events","none").attr("r",26);
+const sunDot    = g.append("circle").attr("class","sun-dot").attr("pointer-events","none").attr("r",5);
+
+// Sub-solar point: latitude = solar declination, longitude = where it's solar noon.
+function subSolarPoint(date){
+  const rad=Math.PI/180, deg=180/Math.PI;
+  // Days since J2000.0
+  const jd = date/86400000 + 2440587.5;       // Julian date from epoch ms
+  const n  = jd - 2451545.0;
+  // Mean solar coordinates (low-precision but plenty for a terminator)
+  const L  = ((280.460 + 0.9856474*n) % 360 + 360) % 360;   // mean longitude, deg
+  const gM = (((357.528 + 0.9856003*n) % 360) * rad);       // mean anomaly, rad
+  const lambda = (L + 1.915*Math.sin(gM) + 0.020*Math.sin(2*gM)) * rad; // ecliptic lon, rad
+  const epsilon = (23.439 - 0.0000004*n) * rad;             // obliquity, rad
+  const decl = Math.asin(Math.sin(epsilon)*Math.sin(lambda)) * deg;     // declination -> latitude
+  // Equation of time (deg): difference between apparent and mean sun.
+  const lambdaDeg = lambda*deg;
+  let eqTime = L - lambdaDeg;                 // small term, degrees
+  eqTime = ((eqTime + 180) % 360) - 180;      // keep small/wrapped
+  // The sun is overhead where local apparent solar time is noon.
+  const utcHours = date.getUTCHours()+date.getUTCMinutes()/60+date.getUTCSeconds()/3600;
+  let lon = -(utcHours - 12)*15 + eqTime;
+  lon = ((lon + 540) % 360) - 180;            // wrap to [-180,180]
+  return [lon, decl];
+}
+
+function drawSunlight(){
+  const [lon,lat] = subSolarPoint(new Date());
+  // Night hemisphere = geo circle of radius 90° around the ANTI-solar point.
+  const night = d3.geoCircle().radius(90).center([lon+180, -lat])();
+  nightPath.datum(night).attr("d", path);
+  const xy = projection([lon, lat]);
+  const onMap = xy && isFinite(xy[0]) && isFinite(xy[1]);
+  sunGlow.style("display", onMap?null:"none");
+  sunDot .style("display", onMap?null:"none");
+  if(onMap){
+    sunGlow.attr("cx",xy[0]).attr("cy",xy[1]);
+    sunDot .attr("cx",xy[0]).attr("cy",xy[1]);
+  }
+}
+drawSunlight();
+setInterval(drawSunlight, 60000);  // refresh every minute
+
 const tip = d3.select("#tip");
 const panel = document.getElementById("panel");
 let activeNode = null;
@@ -495,6 +667,7 @@ const zoom = d3.zoom().scaleExtent([1,9]).on("zoom",(e)=>{
   g.attr("transform",e.transform);
   g.selectAll(".country").attr("stroke-width",.4/e.transform.k);
   g.select(".graticule").attr("stroke-width",.4/e.transform.k);
+  g.select(".night").attr("stroke-width",.5/e.transform.k);
 });
 svg.call(zoom);
 
@@ -523,6 +696,13 @@ if(typeof d3==="undefined"||typeof topojson==="undefined"){
       activeNode=this;
       openPanel(d.id, d.properties.name);
     });
+
+  // Lift the sunlight overlay above the country fills so night shades the land,
+  // then redraw it for the current moment now that everything exists.
+  nightPath.raise();
+  sunGlow.raise();
+  sunDot.raise();
+  drawSunlight();
 
   // ---- Country picker (primary path for mobile / tiny countries) ----
   // Build a name -> feature map so the dropdown can fly to and open any
@@ -626,29 +806,41 @@ function openPanel(id,fallbackName){
       if(c) c.textContent=localNow(); else clearInterval(window.__clockTimer);
     },30000);
 
-    // Only offer the translate button when the source isn't already English.
-    // Many of the previous "broken translations" were English-native papers
-    // (Guardian, USA Today, etc.) being needlessly forced through Translate;
-    // gating on language fixes the bulk of them. For the genuinely non-English
-    // sources we still link out, with a note for the few that block framing.
-    let transBtn="";
-    if(data.lang && data.lang!=="en"){
-      const tUrl="https://translate.google.com/translate?sl=auto&tl=en&u="+encodeURIComponent(data.u);
-      transBtn=`
-      <a class="trans-btn" href="${tUrl}" target="_blank" rel="noopener">🌐 Read in English <span>→</span></a>
-      <p class="p-note">"Read in English" opens the paper through Google Translate. A few sites block in-frame translation — if the page looks broken, open the original link above, or paste a specific article URL into translate.google.com.</p>`;
-    }else{
-      transBtn=`<p class="p-note">This source publishes in English — no translation needed. Links open in a new tab; some outlets meter premium content.</p>`;
-    }
+    // Build the full list of papers for this country: the primary entry first,
+    // then any alternates listed in data.alts. Each paper renders as its own
+    // card with a "Read now" link and, for non-English sources, a per-paper
+    // "Read in English" (Google Translate) button gated on its own language.
+    const papers=[{n:data.n,u:data.u,d:data.d,lang:data.lang}]
+      .concat(Array.isArray(data.alts)?data.alts:[]);
 
-    bEl.innerHTML=`
-      <a class="paper-card" href="${data.u}" target="_blank" rel="noopener">
-        <div class="pc-label">Top Free Newspaper</div>
-        <div class="pc-name">${data.n}</div>
-        <div class="pc-desc">${data.d}</div>
-        <div class="pc-link">Read now <span>→</span></div>
-      </a>
-      ${transBtn}`;
+    const cardHtml=(p,isPrimary)=>{
+      let trans="";
+      if(p.lang && p.lang!=="en"){
+        const tUrl="https://translate.google.com/translate?sl=auto&tl=en&u="+encodeURIComponent(p.u);
+        trans=`<a class="trans-mini" href="${tUrl}" target="_blank" rel="noopener">🌐 Read in English</a>`;
+      }
+      return `
+        <div class="paper-card">
+          <a class="pc-hit" href="${p.u}" target="_blank" rel="noopener">
+            <div class="pc-label">${isPrimary?"Top Free Newspaper":"Also available"}</div>
+            <div class="pc-name">${p.n}</div>
+            <div class="pc-desc">${p.d}</div>
+            <div class="pc-link">Read now <span>→</span></div>
+          </a>
+          ${trans}
+        </div>`;
+    };
+
+    const anyNonEnglish=papers.some(p=>p.lang && p.lang!=="en");
+    const note = anyNonEnglish
+      ? `<p class="p-note">"Read in English" opens that paper through Google Translate. A few sites block in-frame translation — if a page looks broken, open the original link, or paste a specific article URL into translate.google.com.</p>`
+      : `<p class="p-note">Links open in a new tab; some outlets meter premium content.</p>`;
+
+    const countLabel = papers.length>1
+      ? `<p class="p-count">${papers.length} sources available — pick one to read.</p>`
+      : "";
+
+    bEl.innerHTML = countLabel + papers.map((p,i)=>cardHtml(p,i===0)).join("") + note;
   }else{
     cEl.textContent=fallbackName||"Unknown";
     mEl.textContent="No entry yet";
@@ -830,6 +1022,154 @@ async function runSearch(){
 document.getElementById("searchbtn").onclick=runSearch;
 document.getElementById("topic").addEventListener("keydown",e=>{ if(e.key==="Enter") runSearch(); });
 document.getElementById("clearsearch").onclick=clearHeatmap;
+
+// ---- Live headline ticker (BBC-style) -------------------------------------
+// Pulls recent worldwide headlines from GDELT and scrolls them along the
+// bottom bar. It shares the same rate-limit discipline as the search box and
+// always yields to the user's own searches: if we're inside a cooldown or the
+// minimum gap, the ticker simply tries again later instead of forcing a call.
+const TICKER_REFRESH_MS = 15*60*1000;   // refresh headlines every 15 min
+const TICKER_MAX        = 30;           // cap items so the loop stays snappy
+
+function escapeHtml(s){
+  return (s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderTicker(items){
+  const track=document.getElementById("tk-track");
+  if(!track) return;
+  if(!items.length){
+    track.innerHTML='<span class="tk-loading">No fresh headlines right now — retrying shortly…</span>';
+    track.style.animation="none";
+    return;
+  }
+  const sep='<span class="tk-sep">◆</span>';
+  const one=items.map(it=>{
+    const src=it.src?'<span class="tk-src">'+escapeHtml(it.src)+'</span>':"";
+    const label=src+escapeHtml(it.title);
+    // Real articles are links; placeholder/static items render as plain text.
+    if(it.url && it.url!=="#"){
+      return '<a class="tk-item" href="'+encodeURI(it.url)+'" target="_blank" rel="noopener">'+label+'</a>';
+    }
+    return '<span class="tk-item">'+label+'</span>';
+  }).join(sep);
+  // Duplicate the run so the -50% keyframe yields a seamless loop.
+  track.innerHTML = one + sep + one + sep;
+  // Pace the scroll to content length: ~4.5s per item, min 40s.
+  const dur=Math.max(40, items.length*4.5);
+  track.style.animation="tkscroll "+dur+"s linear infinite";
+}
+
+async function loadTicker(){
+  // Try sources in order until one yields headlines:
+  //   1) Live RSS from major outlets (via CORS proxies + browser XML parsing)
+  //   2) GDELT (fixed, non-rejecting query)
+  //   3) Last good headlines if we had them; else a built-in set.
+  let items = await fromRSS();
+  if(!items.length) items = await fromGDELT();
+  if(!items.length) items = lastGoodTicker || FALLBACK_HEADLINES.slice();
+  renderTicker(items);
+  if(items.length && items !== FALLBACK_HEADLINES && items !== lastGoodTicker){
+    lastGoodTicker = items;
+  }
+}
+
+let lastGoodTicker = null;
+
+// --- Source 1: real RSS feeds -------------------------------------------------
+// Public outlet RSS, fetched through a CORS proxy and parsed as XML in-browser.
+// We rotate a few feeds and merge so one outlet being down doesn't empty the bar.
+const RSS_FEEDS = [
+  {src:"BBC",        url:"https://feeds.bbci.co.uk/news/world/rss.xml"},
+  {src:"Al Jazeera", url:"https://www.aljazeera.com/xml/rss/all.xml"},
+  {src:"NPR",        url:"https://feeds.npr.org/1004/rss.xml"},
+  {src:"Guardian",   url:"https://www.theguardian.com/world/rss"}
+];
+// Public CORS proxies, tried in order — if one is down or rate-limited we fall
+// through to the next. These return the raw upstream body with CORS headers.
+const CORS_PROXIES = [
+  u => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+  u => "https://corsproxy.io/?url=" + encodeURIComponent(u),
+  u => "https://thingproxy.freeboard.io/fetch/" + u
+];
+
+async function fetchViaProxy(feedUrl){
+  for(const make of CORS_PROXIES){
+    try{
+      const res = await fetch(make(feedUrl), {cache:"no-store"});
+      if(!res.ok) continue;
+      const text = await res.text();
+      if(text && text.indexOf("<") !== -1) return text;   // looks like XML/HTML
+    }catch(_){ /* try next proxy */ }
+  }
+  return "";
+}
+
+async function fromRSS(){
+  const out=[], seen=new Set();
+  // Fetch feeds in parallel; tolerate individual failures.
+  const results = await Promise.allSettled(RSS_FEEDS.map(async f=>{
+    const xml = await fetchViaProxy(f.url);
+    if(!xml) return [];
+    const doc = new DOMParser().parseFromString(xml, "text/xml");
+    if(doc.querySelector("parsererror")) return [];
+    return [...doc.querySelectorAll("item")].slice(0,12).map(it=>({
+      title:(it.querySelector("title")?.textContent||"").trim(),
+      url:(it.querySelector("link")?.textContent||"").trim(),
+      src:f.src
+    }));
+  }));
+  // Interleave outlets so the bar feels varied rather than 12 BBC in a row.
+  const lists = results.filter(r=>r.status==="fulfilled").map(r=>r.value);
+  for(let i=0;i<12;i++){
+    for(const list of lists){
+      const it=list[i];
+      if(it && it.title && !seen.has(it.title)){
+        seen.add(it.title); out.push(it);
+        if(out.length>=TICKER_MAX) return out;
+      }
+    }
+  }
+  return out;
+}
+
+// --- Source 2: GDELT (fallback) ----------------------------------------------
+async function fromGDELT(){
+  const now=Date.now();
+  if(now < gdeltCooldownUntil || (now - gdeltLastCall) < GDELT_MIN_GAP_MS) return [];
+  gdeltLastCall=now;
+  // A single concrete token avoids GDELT's "query too broad/short" rejections.
+  const url="https://api.gdeltproject.org/api/v2/doc/doc"
+    +"?query="+encodeURIComponent("world sourcelang:english")
+    +"&mode=artlist&format=json&maxrecords=75&sort=datedesc&timespan=1d";
+  try{
+    const res=await fetch(url);
+    if(res.status===429){ gdeltCooldownUntil=Date.now()+30000; return []; }
+    const data=JSON.parse(await res.text());
+    const arts=(data && data.articles)||[];
+    const out=[], seen=new Set();
+    for(const a of arts){
+      const t=(a.title||"").trim();
+      if(!t || seen.has(t)) continue;
+      seen.add(t);
+      out.push({title:t, url:a.url||"#", src:a.domain||a.sourcecountry||""});
+      if(out.length>=TICKER_MAX) break;
+    }
+    return out;
+  }catch(_){ return []; }
+}
+
+// --- Source 3: static fallback (never-empty safety net) ----------------------
+const FALLBACK_HEADLINES = [
+  {title:"Tap any country on the map to read its leading free newspaper", url:"#", src:"NewsGlobe"},
+  {title:"Use the topic search to see where a story is being covered worldwide", url:"#", src:"NewsGlobe"},
+  {title:"The shaded half of the globe shows where it's currently night", url:"#", src:"NewsGlobe"},
+  {title:"Live headlines will appear here once a news feed is reachable", url:"#", src:"NewsGlobe"}
+];
+
+// First load shortly after start so it doesn't race a user's opening search.
+setTimeout(loadTicker, 1200);
+setInterval(loadTicker, TICKER_REFRESH_MS);
 
 window.addEventListener("resize",()=>location.reload());
 </script>
