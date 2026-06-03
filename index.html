@@ -102,10 +102,8 @@
   .country.active{fill:var(--accent)}
   .graticule{fill:none;stroke:#2c2a26;stroke-width:.4px}
   .sphere{fill:#0c0b0a;stroke:#34302a;stroke-width:1px}
-  /* day/night sunlight overlay */
+  /* day/night shading overlay */
   .night{fill:#05060f;fill-opacity:.46;stroke:#1d2742;stroke-width:.5px;stroke-opacity:.7}
-  .sun-glow{fill:#ffd86b;fill-opacity:.22}
-  .sun-dot{fill:#ffe9a8;stroke:#f0bd6a;stroke-width:1.2px}
 
   .hint{
     position:fixed;bottom:58px;left:50%;transform:translateX(-50%);
@@ -365,7 +363,10 @@ const PAPERS = {
 "222":{c:"El Salvador",n:"La Prensa Gráfica",u:"https://www.laprensagrafica.com",d:"El Salvador's leading daily, free.",code:"SV",lang:"xx"},
 "226":{c:"Equatorial Guinea",n:"Ahora EG",u:"https://www.ahoraeg.com",d:"Equatorial Guinea news outlet, free.",code:"GQ",lang:"en"},
 "232":{c:"Eritrea",n:"Eritrea Profile",u:"https://shabait.com",d:"Eritrea's state news outlet, free English edition.",code:"ER",lang:"en"},
-"242":{c:"Fiji",n:"The Fiji Times",u:"https://www.fijitimes.com.fj",d:"Fiji's oldest newspaper, free articles.",code:"FJ",lang:"en"},
+"242":{c:"Fiji",n:"The Fiji Times",u:"https://www.fijitimes.com.fj",d:"Fiji's oldest newspaper, free articles.",code:"FJ",lang:"en",alts:[
+  {n:"FBC News",u:"https://www.fbcnews.com.fj",d:"Fiji Broadcasting Corporation's free news service.",lang:"en"},
+  {n:"Fiji Sun",u:"https://fijisun.com.fj",d:"Major Fijian daily, free online.",lang:"en"}
+]},
 "266":{c:"Gabon",n:"Gabon Review",u:"https://www.gabonreview.com",d:"Gabon's leading free news portal.",code:"GA",lang:"xx"},
 "270":{c:"Gambia",n:"The Point",u:"https://thepoint.gm",d:"The Gambia's leading independent daily, free.",code:"GM",lang:"en"},
 "268":{c:"Georgia",n:"Civil Georgia",u:"https://civil.ge/archives/category/en",d:"Georgia's leading free English news outlet.",code:"GE",lang:"en"},
@@ -401,7 +402,10 @@ const PAPERS = {
 "408":{c:"North Korea",n:"NK News",u:"https://www.nknews.org",d:"Independent outlet covering North Korea, free articles.",code:"KP",lang:"en"},
 "275":{c:"Palestine",n:"Wafa",u:"https://english.wafa.ps",d:"Palestinian news agency, free English edition.",code:"PS",lang:"en"},
 "591":{c:"Panama",n:"La Prensa",u:"https://www.prensa.com",d:"Panama's leading daily, free tier.",code:"PA",lang:"xx"},
-"598":{c:"Papua New Guinea",n:"Post-Courier",u:"https://www.postcourier.com.pg",d:"PNG's leading daily, free online.",code:"PG",lang:"en"},
+"598":{c:"Papua New Guinea",n:"Post-Courier",u:"https://www.postcourier.com.pg",d:"PNG's leading daily, free online.",code:"PG",lang:"en",alts:[
+  {n:"The National",u:"https://www.thenational.com.pg",d:"PNG's widely-read daily, free online.",lang:"en"},
+  {n:"PNG Loop",u:"https://www.looppng.com",d:"Popular PNG free news portal.",lang:"en"}
+]},
 "600":{c:"Paraguay",n:"ABC Color",u:"https://www.abc.com.py",d:"Paraguay's leading daily, free.",code:"PY",lang:"xx"},
 "630":{c:"Puerto Rico",n:"El Nuevo Día",u:"https://www.elnuevodia.com",d:"Puerto Rico's largest daily, free tier.",code:"PR",lang:"en"},
 "646":{c:"Rwanda",n:"The New Times",u:"https://www.newtimes.co.rw",d:"Rwanda's leading English daily, free.",code:"RW",lang:"en"},
@@ -448,7 +452,8 @@ const PAPERS = {
   {n:"The Hindu",u:"https://www.thehindu.com",d:"Respected national daily known for depth and editorial rigour.",lang:"en"},
   {n:"NDTV",u:"https://www.ndtv.com",d:"Major broadcaster with free, fast national coverage.",lang:"en"},
   {n:"The Indian Express",u:"https://indianexpress.com",d:"National daily with strong investigative journalism, free online.",lang:"en"},
-  {n:"Mathrubhumi (Malayalam)",u:"https://www.mathrubhumi.com",d:"Leading Kerala Malayalam-language daily, free online.",lang:"xx"}
+  {n:"Hindustan Times",u:"https://www.hindustantimes.com",d:"Major national English daily with broad free coverage.",lang:"en"},
+  {n:"The Economic Times",u:"https://economictimes.indiatimes.com",d:"India's leading business and economy daily, free online.",lang:"en"}
 ]},
 "124":{c:"Canada",n:"CBC News",u:"https://www.cbc.ca/news",d:"Canada's public broadcaster — free national and regional news.",code:"CA",lang:"en",alts:[
   {n:"The Globe and Mail",u:"https://www.theglobeandmail.com",d:"Canada's national newspaper of record; some free articles.",lang:"en"},
@@ -458,7 +463,11 @@ const PAPERS = {
   {n:"The Sydney Morning Herald",u:"https://www.smh.com.au",d:"Major metropolitan daily, free tier.",lang:"en"},
   {n:"The Guardian Australia",u:"https://www.theguardian.com/au",d:"Free-to-read Australian edition of The Guardian.",lang:"en"}
 ]},
-"554":{c:"New Zealand",n:"The New Zealand Herald",u:"https://www.nzherald.co.nz",d:"NZ's largest daily with extensive free coverage.",code:"NZ",lang:"en"},
+"554":{c:"New Zealand",n:"The New Zealand Herald",u:"https://www.nzherald.co.nz",d:"NZ's largest daily with extensive free coverage.",code:"NZ",lang:"en",alts:[
+  {n:"RNZ",u:"https://www.rnz.co.nz",d:"New Zealand's public broadcaster, free national news.",lang:"en"},
+  {n:"Stuff",u:"https://www.stuff.co.nz",d:"NZ's most-visited free news site.",lang:"en"},
+  {n:"1News",u:"https://www.1news.co.nz",d:"Free national news from TVNZ.",lang:"en"}
+]},
 "250":{c:"France",n:"Le Monde",u:"https://www.lemonde.fr",d:"France's paper of record; key sections free to read.",code:"FR",lang:"xx",alts:[
   {n:"France 24",u:"https://www.france24.com/en",d:"Public broadcaster with a free English edition.",lang:"en"},
   {n:"Le Figaro",u:"https://www.lefigaro.fr",d:"Major French daily, free tier.",lang:"xx"},
@@ -506,12 +515,32 @@ const PAPERS = {
   {n:"Saudi Gazette",u:"https://saudigazette.com.sa",d:"English-language Saudi daily, free online.",lang:"en"}
 ]},
 "376":{c:"Israel",n:"The Times of Israel",u:"https://www.timesofisrael.com",d:"Free English-language Israeli news outlet.",code:"IL",lang:"en"},
-"818":{c:"Egypt",n:"Ahram Online",u:"https://english.ahram.org.eg",d:"English edition of Egypt's flagship daily, free.",code:"EG",lang:"en"},
-"710":{c:"South Africa",n:"News24",u:"https://www.news24.com",d:"South Africa's most-read news site, free tier.",code:"ZA",lang:"en"},
-"566":{c:"Nigeria",n:"Premium Times",u:"https://www.premiumtimesng.com",d:"Leading Nigerian investigative daily, free.",code:"NG",lang:"en"},
-"404":{c:"Kenya",n:"Daily Nation",u:"https://nation.africa",d:"East Africa's leading daily, free articles.",code:"KE",lang:"en"},
-"288":{c:"Ghana",n:"GhanaWeb",u:"https://www.ghanaweb.com",d:"Ghana's top free news portal.",code:"GH",lang:"en"},
-"504":{c:"Morocco",n:"Hespress",u:"https://www.hespress.com",d:"Morocco's most-visited free news site.",code:"MA",lang:"xx"},
+"818":{c:"Egypt",n:"Ahram Online",u:"https://english.ahram.org.eg",d:"English edition of Egypt's flagship daily, free.",code:"EG",lang:"en",alts:[
+  {n:"Egypt Independent",u:"https://www.egyptindependent.com",d:"English-language Egyptian outlet, free online.",lang:"en"},
+  {n:"Mada Masr",u:"https://www.madamasr.com/en",d:"Independent Egyptian outlet known for in-depth reporting, free.",lang:"en"}
+]},
+"710":{c:"South Africa",n:"News24",u:"https://www.news24.com",d:"South Africa's most-read news site, free tier.",code:"ZA",lang:"en",alts:[
+  {n:"Mail & Guardian",u:"https://mg.co.za",d:"Respected weekly known for investigative journalism, free tier.",lang:"en"},
+  {n:"Daily Maverick",u:"https://www.dailymaverick.co.za",d:"Independent outlet with strong analysis, free to read.",lang:"en"},
+  {n:"IOL",u:"https://www.iol.co.za",d:"Major South African news network, free online.",lang:"en"}
+]},
+"566":{c:"Nigeria",n:"Premium Times",u:"https://www.premiumtimesng.com",d:"Leading Nigerian investigative daily, free.",code:"NG",lang:"en",alts:[
+  {n:"The Punch",u:"https://punchng.com",d:"One of Nigeria's most-read dailies, free online.",lang:"en"},
+  {n:"Vanguard",u:"https://www.vanguardngr.com",d:"Major Nigerian daily with broad free coverage.",lang:"en"},
+  {n:"The Guardian Nigeria",u:"https://guardian.ng",d:"Respected Nigerian daily, free online.",lang:"en"}
+]},
+"404":{c:"Kenya",n:"Daily Nation",u:"https://nation.africa",d:"East Africa's leading daily, free articles.",code:"KE",lang:"en",alts:[
+  {n:"The Standard",u:"https://www.standardmedia.co.ke",d:"One of Kenya's oldest dailies, free online.",lang:"en"},
+  {n:"The Star",u:"https://www.the-star.co.ke",d:"Popular Kenyan daily with free coverage.",lang:"en"}
+]},
+"288":{c:"Ghana",n:"GhanaWeb",u:"https://www.ghanaweb.com",d:"Ghana's top free news portal.",code:"GH",lang:"en",alts:[
+  {n:"MyJoyOnline",u:"https://www.myjoyonline.com",d:"Leading Ghanaian news outlet, free online.",lang:"en"},
+  {n:"Graphic Online",u:"https://www.graphic.com.gh",d:"Ghana's national daily, free online.",lang:"en"}
+]},
+"504":{c:"Morocco",n:"Hespress",u:"https://www.hespress.com",d:"Morocco's most-visited free news site.",code:"MA",lang:"xx",alts:[
+  {n:"Morocco World News",u:"https://www.moroccoworldnews.com",d:"Morocco's leading English-language outlet, free online.",lang:"en"},
+  {n:"Le360",u:"https://fr.le360.ma",d:"Popular Moroccan news portal, free online.",lang:"xx"}
+]},
 "156":{c:"China",n:"China Daily",u:"https://www.chinadaily.com.cn",d:"China's English-language daily, free online.",code:"CN",lang:"en",alts:[
   {n:"Global Times",u:"https://www.globaltimes.cn",d:"State-run English-language outlet, free online.",lang:"en"},
   {n:"South China Morning Post",u:"https://www.scmp.com",d:"Hong Kong-based English daily with broad China coverage, free tier.",lang:"en"}
@@ -573,9 +602,18 @@ const PAPERS = {
 "116":{c:"Cambodia",n:"Khmer Times",u:"https://www.khmertimeskh.com",d:"Cambodia's English daily, free.",code:"KH",lang:"en"},
 "524":{c:"Nepal",n:"The Kathmandu Post",u:"https://kathmandupost.com",d:"Nepal's leading English daily, free.",code:"NP",lang:"en"},
 "108":{c:"Burundi",n:"IWACU",u:"https://www.iwacu-burundi.org",d:"Independent Burundian news, free.",code:"BI",lang:"en"},
-"231":{c:"Ethiopia",n:"Addis Standard",u:"https://addisstandard.com",d:"Independent Ethiopian outlet, free.",code:"ET",lang:"en"},
-"800":{c:"Uganda",n:"Daily Monitor",u:"https://www.monitor.co.ug",d:"Uganda's leading independent daily, free tier.",code:"UG",lang:"en"},
-"834":{c:"Tanzania",n:"The Citizen",u:"https://www.thecitizen.co.tz",d:"Tanzania's leading English daily, free.",code:"TZ",lang:"en"},
+"231":{c:"Ethiopia",n:"Addis Standard",u:"https://addisstandard.com",d:"Independent Ethiopian outlet, free.",code:"ET",lang:"en",alts:[
+  {n:"The Reporter",u:"https://www.thereporterethiopia.com",d:"Ethiopia's leading English weekly, free online.",lang:"en"},
+  {n:"Addis Fortune",u:"https://addisfortune.news",d:"Ethiopian business and general news, free online.",lang:"en"}
+]},
+"800":{c:"Uganda",n:"Daily Monitor",u:"https://www.monitor.co.ug",d:"Uganda's leading independent daily, free tier.",code:"UG",lang:"en",alts:[
+  {n:"New Vision",u:"https://www.newvision.co.ug",d:"Uganda's national daily, free online.",lang:"en"},
+  {n:"The Observer",u:"https://observer.ug",d:"Independent Ugandan outlet, free online.",lang:"en"}
+]},
+"834":{c:"Tanzania",n:"The Citizen",u:"https://www.thecitizen.co.tz",d:"Tanzania's leading English daily, free.",code:"TZ",lang:"en",alts:[
+  {n:"Daily News",u:"https://dailynews.co.tz",d:"Tanzania's national English daily, free online.",lang:"en"},
+  {n:"The Guardian Tanzania",u:"https://www.ippmedia.com",d:"Tanzanian news network, free online.",lang:"en"}
+]},
 "894":{c:"Zambia",n:"Lusaka Times",u:"https://www.lusakatimes.com",d:"Zambia's most-read free news site.",code:"ZM",lang:"en"},
 "716":{c:"Zimbabwe",n:"The Herald",u:"https://www.herald.co.zw",d:"Zimbabwe's national daily, free.",code:"ZW",lang:"en"},
 "24":{c:"Angola",n:"Jornal de Angola",u:"https://www.jornaldeangola.ao",d:"Angola's national daily, free.",code:"AO",lang:"xx"},
@@ -616,8 +654,6 @@ g.append("path").datum(d3.geoGraticule10()).attr("class","graticule").attr("d",p
 // layer sits above the sphere/graticule but is added before the country paths
 // so countries stay clickable; it ignores pointer events regardless.
 const nightPath = g.append("path").attr("class","night").attr("pointer-events","none");
-const sunGlow   = g.append("circle").attr("class","sun-glow").attr("pointer-events","none").attr("r",26);
-const sunDot    = g.append("circle").attr("class","sun-dot").attr("pointer-events","none").attr("r",5);
 
 // Sub-solar point: latitude = solar declination, longitude = where it's solar noon.
 function subSolarPoint(date){
@@ -647,14 +683,6 @@ function drawSunlight(){
   // Night hemisphere = geo circle of radius 90° around the ANTI-solar point.
   const night = d3.geoCircle().radius(90).center([lon+180, -lat])();
   nightPath.datum(night).attr("d", path);
-  const xy = projection([lon, lat]);
-  const onMap = xy && isFinite(xy[0]) && isFinite(xy[1]);
-  sunGlow.style("display", onMap?null:"none");
-  sunDot .style("display", onMap?null:"none");
-  if(onMap){
-    sunGlow.attr("cx",xy[0]).attr("cy",xy[1]);
-    sunDot .attr("cx",xy[0]).attr("cy",xy[1]);
-  }
 }
 drawSunlight();
 setInterval(drawSunlight, 60000);  // refresh every minute
@@ -697,11 +725,9 @@ if(typeof d3==="undefined"||typeof topojson==="undefined"){
       openPanel(d.id, d.properties.name);
     });
 
-  // Lift the sunlight overlay above the country fills so night shades the land,
+  // Lift the night overlay above the country fills so it shades the land,
   // then redraw it for the current moment now that everything exists.
   nightPath.raise();
-  sunGlow.raise();
-  sunDot.raise();
   drawSunlight();
 
   // ---- Country picker (primary path for mobile / tiny countries) ----
@@ -1077,56 +1103,78 @@ async function loadTicker(){
 let lastGoodTicker = null;
 
 // --- Source 1: real RSS feeds -------------------------------------------------
-// Public outlet RSS, fetched through a CORS proxy and parsed as XML in-browser.
-// We rotate a few feeds and merge so one outlet being down doesn't empty the bar.
+// Public outlet feeds. Mix of RSS (<item>) and Atom (<entry>) — both handled.
 const RSS_FEEDS = [
   {src:"BBC",        url:"https://feeds.bbci.co.uk/news/world/rss.xml"},
   {src:"Al Jazeera", url:"https://www.aljazeera.com/xml/rss/all.xml"},
   {src:"NPR",        url:"https://feeds.npr.org/1004/rss.xml"},
-  {src:"Guardian",   url:"https://www.theguardian.com/world/rss"}
+  {src:"Guardian",   url:"https://www.theguardian.com/world/rss"},
+  {src:"Reuters",    url:"https://www.reutersagency.com/feed/?best-topics=top-news&post_type=best"},
+  {src:"DW",         url:"https://rss.dw.com/rdf/rss-en-world"}
 ];
-// Public CORS proxies, tried in order — if one is down or rate-limited we fall
-// through to the next. These return the raw upstream body with CORS headers.
+// Public CORS proxies, tried in order. Each is a function: feedUrl -> proxiedUrl,
+// plus how to extract the body text from the response. If one yields no parseable
+// items we fall through to the next proxy, not just on HTTP error.
 const CORS_PROXIES = [
-  u => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
-  u => "https://corsproxy.io/?url=" + encodeURIComponent(u),
-  u => "https://thingproxy.freeboard.io/fetch/" + u
+  {name:"corsproxy", make:u=>"https://corsproxy.io/?url="+encodeURIComponent(u), json:false},
+  {name:"allorigins-raw", make:u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u), json:false},
+  {name:"allorigins-get", make:u=>"https://api.allorigins.win/get?url="+encodeURIComponent(u), json:true},
+  {name:"thingproxy", make:u=>"https://thingproxy.freeboard.io/fetch/"+u, json:false}
 ];
 
-async function fetchViaProxy(feedUrl){
-  for(const make of CORS_PROXIES){
+// Parse an RSS/Atom string into [{title,url}]. Returns [] if nothing usable.
+function parseFeed(xml){
+  if(!xml) return [];
+  const doc = new DOMParser().parseFromString(xml, "text/xml");
+  if(doc.querySelector("parsererror")) return [];
+  // RSS uses <item>; Atom uses <entry>.
+  let nodes = [...doc.querySelectorAll("item")];
+  if(!nodes.length) nodes = [...doc.querySelectorAll("entry")];
+  return nodes.map(n=>{
+    const title=(n.querySelector("title")?.textContent||"").trim();
+    // RSS: <link>text</link>. Atom: <link href="..."/>.
+    let url="";
+    const link=n.querySelector("link");
+    if(link){ url=(link.getAttribute("href")||link.textContent||"").trim(); }
+    return {title,url};
+  }).filter(x=>x.title);
+}
+
+// Fetch one feed, trying each proxy until parsing yields real items.
+async function fetchFeed(f){
+  for(const p of CORS_PROXIES){
     try{
-      const res = await fetch(make(feedUrl), {cache:"no-store"});
+      const res = await fetch(p.make(f.url), {cache:"no-store"});
       if(!res.ok) continue;
-      const text = await res.text();
-      if(text && text.indexOf("<") !== -1) return text;   // looks like XML/HTML
+      let body = await res.text();
+      if(p.json){
+        try{ body = (JSON.parse(body).contents)||""; }catch(_){ body=""; }
+      }
+      const items = parseFeed(body).slice(0,12).map(it=>({...it, src:f.src}));
+      if(items.length){
+        TICKER_DIAG[f.src] = items.length+" via "+p.name;
+        return items;
+      }
     }catch(_){ /* try next proxy */ }
   }
-  return "";
+  TICKER_DIAG[f.src] = "failed";
+  return [];
 }
+
+const TICKER_DIAG = {};   // per-feed status, surfaced via window.tickerStatus()
+window.tickerStatus = ()=>JSON.stringify(TICKER_DIAG,null,2);
 
 async function fromRSS(){
   const out=[], seen=new Set();
-  // Fetch feeds in parallel; tolerate individual failures.
-  const results = await Promise.allSettled(RSS_FEEDS.map(async f=>{
-    const xml = await fetchViaProxy(f.url);
-    if(!xml) return [];
-    const doc = new DOMParser().parseFromString(xml, "text/xml");
-    if(doc.querySelector("parsererror")) return [];
-    return [...doc.querySelectorAll("item")].slice(0,12).map(it=>({
-      title:(it.querySelector("title")?.textContent||"").trim(),
-      url:(it.querySelector("link")?.textContent||"").trim(),
-      src:f.src
-    }));
-  }));
-  // Interleave outlets so the bar feels varied rather than 12 BBC in a row.
-  const lists = results.filter(r=>r.status==="fulfilled").map(r=>r.value);
-  for(let i=0;i<12;i++){
+  const results = await Promise.allSettled(RSS_FEEDS.map(fetchFeed));
+  const lists = results.filter(r=>r.status==="fulfilled").map(r=>r.value).filter(l=>l.length);
+  // Interleave outlets so the bar alternates sources rather than running one dry.
+  for(let i=0;i<12 && out.length<TICKER_MAX;i++){
     for(const list of lists){
       const it=list[i];
       if(it && it.title && !seen.has(it.title)){
         seen.add(it.title); out.push(it);
-        if(out.length>=TICKER_MAX) return out;
+        if(out.length>=TICKER_MAX) break;
       }
     }
   }
